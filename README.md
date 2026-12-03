@@ -4,7 +4,7 @@ The personal homepage of Maurice Heide, live at **https://mooofna.github.io**.
 
 ![The home page](docs/home-light.png)
 
-A plain, strict layout: a 12-column grid with a label column and a content column, one grotesque typeface (Schibsted Grotesk) with IBM Plex Mono for dates and figures, hairline rules and one accent colour (ETH blue). The theme follows the system setting, and a toggle in the header switches between light and dark.
+An unbloated editorial layout: a centered 660 px reading column flanked by a quiet left margin rail on wide screens, Newsreader for prose paired with Schibsted Grotesk for navigation and headings, IBM Plex Mono for dates and figures, hairline rules, and one accent colour (ETH blue). The theme follows the system setting, and a toggle in the header switches between light and dark.
 
 | Dark theme                                             | Phone                                             |
 | ------------------------------------------------------ | ------------------------------------------------- |

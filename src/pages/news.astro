@@ -8,23 +8,22 @@ const news = (await getCollection('news')).sort(
 );
 ---
 
-<Base title="News" description="News from Maurice Heide.">
-  <header class="page row head">
-    <h1 class="content">News</h1>
-  </header>
-  <section class="page row section" aria-label="All news">
-    <div class="content">
+<Base title="News" description="Milestones, conferences, and project releases from Maurice Heide.">
+  <div class="column">
+    <header class="page-head">
+      <h1 class="page-title">News</h1>
+      <p class="page-subtitle">Milestones, conferences, and project releases.</p>
+    </header>
+    <section class="news-wrap" aria-label="All news">
       <NewsList items={news} />
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .head {
-    padding-block: var(--space-5) var(--space-4);
-  }
-
-  h1 {
-    font-size: var(--text-xl);
+  .news-wrap {
+    margin-top: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
   }
 </style>

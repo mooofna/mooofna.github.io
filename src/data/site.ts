@@ -3,7 +3,7 @@ export const site = {
   name: 'Maurice Heide',
   url: 'https://mooofna.github.io',
   description:
-    'Maurice Heide, MSc student in Data Science at ETH Zurich. Machine learning and statistics, from research to production. Previously Harvard Medical School and MGH.',
+    'Maurice Heide, MSc student in Data Science at ETH Zurich. Machine learning and statistics, from research to production. Previously Harvard University (MGH) and EY.',
   email: 'mheide@student.ethz.ch',
   profiles: [
     { label: 'GitHub', href: 'https://github.com/mooofna' },
@@ -18,4 +18,21 @@ export const nav = [
   { label: 'Work', href: '/work/' },
   { label: 'CV', href: '/cv/' },
   { label: 'News', href: '/news/' }
+] as const;
+
+export const skills = [
+  {
+    label: 'Technical',
+    value:
+      'Python (PyTorch, Hugging Face, XGBoost, pandas), SQL, Spark; vLLM; Slurm, Docker, Apptainer'
+  },
+  {
+    label: 'Languages',
+    value: 'German (native), English (C2, IELTS 8.5), French (A2)'
+  },
+  {
+    label: 'Activities',
+    value:
+      'Competitive swimmer for 15 years, Saxony-Anhalt state runner-up; German Red Cross lifeguard'
+  }
 ] as const;

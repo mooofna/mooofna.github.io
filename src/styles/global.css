@@ -1,3 +1,5 @@
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
 @import '@fontsource-variable/schibsted-grotesk/wght.css';
 @import '@fontsource-variable/schibsted-grotesk/wght-italic.css';
 @import '@fontsource/ibm-plex-mono/400.css';
@@ -13,6 +15,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  overflow-x: clip;
 }
 
 body {
@@ -21,13 +25,15 @@ body {
   display: flex;
   flex-direction: column;
   background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
+  color: var(--fg);
+  font-family: var(--font-serif);
   font-size: var(--text-base);
   line-height: var(--leading);
+  font-optical-sizing: auto;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 main {
@@ -38,14 +44,12 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 650;
-  letter-spacing: -0.015em;
-  line-height: 1.15;
+  color: var(--fg);
   text-wrap: balance;
 }
 
 p {
-  margin: 0 0 1em;
+  margin: 0 0 1.25em;
   text-wrap: pretty;
 }
 
@@ -57,19 +61,22 @@ a {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  transition: text-decoration-color 120ms ease;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, var(--muted) 38%, transparent);
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
 }
 
 a:hover {
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
+  color: var(--accent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+  border-radius: 2px;
 }
 
 img {
@@ -79,13 +86,21 @@ img {
 }
 
 ::selection {
-  background: var(--accent);
-  color: light-dark(#ffffff, #0e0e0e);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* Type helpers */
+.sans {
+  font-family: var(--font-sans);
+}
+
+.serif {
+  font-family: var(--font-serif);
 }
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 0.86em;
+  font-size: 0.84em;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
 }
@@ -94,69 +109,114 @@ img {
   color: var(--muted);
 }
 
-/* The page grid: 12 columns, a label column of 3 and a content column of 9. */
-.page {
-  width: min(var(--page), calc(100% - 2 * var(--gutter)));
+/* Centered 660px editorial column, optionally flanked by a quiet left margin rail on wide viewports. */
+.column {
+  width: min(100%, calc(var(--column) + 2 * var(--pad)));
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.editorial-frame {
+  width: 100%;
+  padding-inline: var(--pad);
+}
+
+.editorial-main {
+  width: min(100%, var(--column));
   margin-inline: auto;
 }
 
-.row {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gutter);
-}
-
-.label {
-  grid-column: 1 / span 3;
-}
-
-.content {
-  grid-column: 4 / -1;
-}
-
-@media (max-width: 47.99rem) {
-  .row {
-    grid-template-columns: minmax(0, 1fr);
+@media (min-width: 74rem) {
+  .editorial-frame.has-rail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--column) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 3.25rem;
+    padding-inline: 2rem;
   }
 
-  .label,
-  .content {
-    grid-column: 1 / -1;
+  .editorial-frame.has-rail .editorial-rail {
+    grid-column: 1;
+    justify-self: end;
+    width: 11.5rem;
+  }
+
+  .editorial-frame.has-rail .editorial-main {
+    grid-column: 2;
+    width: 100%;
+    margin-inline: 0;
   }
 }
 
-/* A section is a grid row under a fine rule, with its name in the label column. */
+/* Section rhythm inside the 660px reading column */
 .section {
-  padding-block: var(--space-4) var(--space-5);
-  border-top: 1px solid var(--rule);
+  margin-top: var(--space-5);
 }
 
-.section-name {
-  font-size: var(--text-sm);
-  font-weight: 650;
-  letter-spacing: 0;
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
   margin-bottom: var(--space-3);
 }
 
-.section-name a {
-  display: inline-block;
-  margin-top: 0.35rem;
-  font-weight: 400;
+.section-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  line-height: var(--leading-tight);
+}
+
+.section-more {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Sub-page header (matching Thinking Machines index pages) */
+.page-head {
+  padding-top: clamp(2rem, 5vw, 3.25rem);
+  padding-bottom: var(--space-3);
+}
+
+.page-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-xl);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.page-subtitle {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.5;
   color: var(--muted);
 }
 
-.measure {
-  max-width: var(--measure);
-}
-
+/* Quiet inline link strip */
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  gap: 0.35rem 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--text-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.links a {
+  color: var(--muted);
+}
+
+.links a:hover {
+  color: var(--accent);
 }
 
 .visually-hidden {
@@ -173,13 +233,15 @@ img {
 
 .skip-link {
   position: absolute;
-  left: var(--gutter);
-  top: -3rem;
-  z-index: 20;
+  left: var(--pad);
+  top: -3.5rem;
+  z-index: 100;
   padding: 0.5rem 0.9rem;
   background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--rule-strong);
+  color: var(--fg);
+  border: 1px solid var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
 }
 
 .skip-link:focus {
@@ -193,12 +255,27 @@ img {
 
   body {
     font-size: 10.5pt;
+    line-height: 1.45;
   }
 
   .site-header,
   .site-footer,
+  .editorial-rail,
   .no-print {
     display: none !important;
+  }
+
+  .editorial-frame,
+  .editorial-frame.has-rail {
+    display: block;
+    padding: 0;
+  }
+
+  .editorial-main,
+  .column {
+    width: 100%;
+    max-width: none;
+    padding: 0;
   }
 
   a {
@@ -206,7 +283,7 @@ img {
   }
 
   .section {
-    padding-block: 10pt;
+    margin-top: 14pt;
     break-inside: avoid;
   }
 }

@@ -17,7 +17,7 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'], viewport: { width: 375, height: 812 } } }
   ],
   webServer: {
-    command: 'npm run build && npx astro preview --port 4321 --host 127.0.0.1',
+    command: 'npm run build && npx astro preview --port 4321 --host 127.0.0.1 --ignore-lock',
     url: 'http://127.0.0.1:4321',
     reuseExistingServer: !process.env.CI,
     timeout: 180_000

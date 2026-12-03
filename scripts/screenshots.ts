@@ -72,19 +72,33 @@ if (mode === 'demo') {
     height: 900,
     theme: 'light'
   });
-  await shot({ url: `${site}/`, out: 'docs/home-mobile.png', width: 390, height: 844 });
-  // Open Graph image: 1200 x 630 at 1x.
+  await shot({
+    url: `${site}/`,
+    out: 'docs/home-mobile.png',
+    width: 390,
+    height: 844,
+    theme: 'light'
+  });
+  // Open Graph image: 1200 x 630 at 1x, light editorial card.
   const page = await browser.newPage({
     viewport: { width: 1200, height: 630 },
+    colorScheme: 'light',
     reducedMotion: 'reduce'
+  });
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem('theme', 'light');
+    } catch {}
   });
   await page.goto(`${site}/`);
   await page.waitForLoadState('networkidle');
-  // The intro block only (name, lede, facts and portrait), centred in the frame.
   await page.addStyleTag({
     content: [
-      '.site-header, .site-footer, main > :not(.intro) { display: none !important; }',
-      '.intro { min-height: 630px; align-content: center; padding-block: 48px !important; border-bottom: 0 !important; }'
+      '.site-header, .site-footer, .editorial-rail, .editorial-main > :not(.intro) { display: none !important; }',
+      '.editorial-frame.has-rail { display: block !important; padding: 0 !important; }',
+      '.editorial-main { width: 780px !important; margin: 0 auto !important; }',
+      '.intro { min-height: 630px; display: flex; flex-direction: column; justify-content: center; padding: 48px 0 !important; }',
+      '.bio p:not(:first-child) { display: none !important; }'
     ].join(' ')
   });
   await page.waitForTimeout(800);

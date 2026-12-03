@@ -4,61 +4,127 @@ import { builtOn, commit, shortCommit } from '../lib/build';
 ---
 
 <footer class="site-footer">
-  <div class="page row">
-    <p class="label who">
-      {site.name}
-      <br />
-      <span class="muted">Zurich, Switzerland</span>
-    </p>
-    <div class="content">
-      <ul class="links">
-        <li>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-        </li>
-        {site.profiles.map((p) => (
+  <div class="column inner">
+    <div class="cols">
+      <div class="col">
+        <p class="col-label">Site</p>
+        <ul>
           <li>
-            <a href={p.href}>{p.label}</a>
+            <a href="/">Home</a>
           </li>
-        ))}
-        <li>
-          <a href={site.cv}>CV (PDF)</a>
-        </li>
-      </ul>
-      <p class="built muted">
-        Built {builtOn}
-        {shortCommit && (
-          <>
-            {' '}
-            from{' '}
-            <a class="mono" href={`${site.source}/commit/${commit}`}>
-              {shortCommit}
-            </a>
-          </>
-        )}
-        . No cookies, no tracking. <a href={site.source}>Source</a>.
-      </p>
+          <li>
+            <a href="/work/">Work</a>
+          </li>
+          <li>
+            <a href="/cv/">CV</a>
+          </li>
+          <li>
+            <a href="/news/">News</a>
+          </li>
+        </ul>
+      </div>
+      <div class="col">
+        <p class="col-label">Profiles</p>
+        <ul>
+          {site.profiles.map((p) => (
+            <li>
+              <a href={p.href}>{p.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="col">
+        <p class="col-label">Contact</p>
+        <ul>
+          <li>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li>
+            <a href={site.cv}>CV (PDF)</a>
+          </li>
+          <li>
+            <a href={site.source}>Source</a>
+          </li>
+        </ul>
+      </div>
     </div>
+    <p class="colophon">
+      {site.name}, Zurich. Built {builtOn}
+      {shortCommit && (
+        <>
+          {' '}
+          from{' '}
+          <a class="mono" href={`${site.source}/commit/${commit}`}>
+            {shortCommit}
+          </a>
+        </>
+      )}
+      . No cookies, no tracking.
+    </p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    margin-top: var(--space-5);
-    border-top: 1px solid var(--rule-strong);
-    padding-block: var(--space-3) var(--space-5);
-    font-size: var(--text-sm);
+    margin-top: var(--space-6);
+    padding-bottom: var(--space-4);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    color: var(--muted);
   }
 
-  .who {
-    margin: 0 0 var(--space-2);
-    font-weight: 650;
+  .inner {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--rule);
   }
 
-  .who span {
-    font-weight: 400;
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-4);
   }
 
-  .built {
-    margin-top: var(--space-2);
+  @media (max-width: 34rem) {
+    .cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .col-label {
+    margin: 0 0 0.65rem;
+    font-weight: 500;
+    color: var(--fg);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  ul a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  ul a:hover {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+
+  .colophon {
+    margin: var(--space-4) 0 0;
+    color: var(--muted);
+  }
+
+  .colophon a {
+    color: var(--muted);
+  }
+
+  .colophon a:hover {
+    color: var(--accent);
   }
 </style>

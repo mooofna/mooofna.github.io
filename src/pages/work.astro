@@ -1,66 +1,62 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import MarginNav from '../components/MarginNav.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import Publications from '../components/Publications.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const rail = [
+  ...projects.map((p) => ({ id: p.id, label: p.data.title })),
+  { id: 'publications', label: 'Publications' }
+];
 ---
 
 <Base
   title="Work"
-  description="Research and open-source work by Maurice Heide: model distillation for pathology and radiology foundation models, a self-updating study of urban heat in Singapore, and tools."
+  description="Research and software projects by Maurice Heide: foundation-model distillation, spatial econometrics, and interactive computation."
 >
-  <header class="page row head">
-    <h1 class="content">Work</h1>
-    <p class="content lede">
-      Most of my work compresses large models into small and fast ones and measures what is lost.
-      The rest are projects I built and maintain in the open.
-    </p>
-  </header>
+  <div class="editorial-frame has-rail">
+    <MarginNav items={rail} />
+    <div class="editorial-main">
+      <header class="page-head">
+        <h1 class="page-title">Work</h1>
+        <p class="page-subtitle">
+          Model compression, empirical evaluation, and projects built in the open.
+        </p>
+      </header>
 
-  <section class="page section" aria-label="Projects">
-    <ol class="work">
-      {projects.map((p, i) => (
-        <ProjectRow project={p} index={i + 1} full headingLevel="h2" />
-      ))}
-    </ol>
-  </section>
+      <section class="projects" aria-label="Projects">
+        <ol class="work-list">
+          {projects.map((p) => (
+            <ProjectRow project={p} full headingLevel="h2" />
+          ))}
+        </ol>
+      </section>
 
-  <section class="page row section" aria-labelledby="pubs-title">
-    <h2 id="pubs-title" class="label section-name">
-      Publications
-    </h2>
-    <div class="content">
-      <Publications />
+      <section class="section" id="publications" aria-labelledby="pubs-title">
+        <div class="section-head">
+          <h2 id="pubs-title" class="section-title">
+            Publications
+          </h2>
+        </div>
+        <Publications />
+      </section>
     </div>
-  </section>
+  </div>
 </Base>
 
 <style>
-  .head {
-    padding-block: var(--space-5) var(--space-4);
-    row-gap: var(--space-2);
+  .projects {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
   }
 
-  h1 {
-    font-size: var(--text-xl);
-  }
-
-  .lede {
-    max-width: var(--measure);
-    color: var(--muted);
-    margin: 0;
-  }
-
-  .work {
+  .work-list {
     list-style: none;
     margin: 0;
     padding: 0;
-  }
-
-  .work :global(.item:first-child) {
-    border-top: 0;
-    padding-top: 0;
   }
 </style>

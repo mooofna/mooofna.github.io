@@ -11,6 +11,8 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       order: z.number(),
+      featured: z.boolean().default(true),
+      year: z.string().optional(),
       // Meta column: what it is, where it appeared, and an optional distinction.
       kind: z.string(),
       context: z.string(),
@@ -33,6 +35,7 @@ const news = defineCollection({
   loader: file('src/data/news.yaml'),
   schema: z.object({
     date: z.coerce.date(),
+    highlight: z.boolean().default(true),
     text: z.string(),
     link: link.optional()
   })
@@ -58,8 +61,11 @@ const cv = defineCollection({
   loader: file('src/data/cv.yaml'),
   schema: z.object({
     section: z.enum(['education', 'experience', 'honors']),
+    order: z.number(),
     start: month,
-    end: z.union([month, z.string().regex(/^\d{4} \(expected\)$/)]).optional(),
+    end: z
+      .union([month, z.literal('present'), z.string().regex(/^\d{4} \(expected\)$/)])
+      .optional(),
     title: z.string(),
     org: z.string(),
     place: z.string().optional(),

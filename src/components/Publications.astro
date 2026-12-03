@@ -17,8 +17,10 @@ const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - 
           </>
         ))}
       </p>
-      <p class="venue muted">
-        {data.venue}, {data.year}
+      <p class="venue">
+        <span class="muted">
+          {data.venue}, {data.year}
+        </span>
         {data.note && <span class="note">{data.note}</span>}
       </p>
       <ul class="links">
@@ -28,7 +30,7 @@ const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - 
           </li>
         ))}
       </ul>
-      {data.equal.length > 0 && <p class="small muted">&dagger; Equal contribution.</p>}
+      {data.equal.length > 0 && <p class="footnote muted">&dagger; Equal contribution.</p>}
     </li>
   ))}
 </ol>
@@ -38,37 +40,52 @@ const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - 
     list-style: none;
     margin: 0;
     padding: 0;
-    max-width: 44rem;
   }
 
   .pubs > li + li {
     margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--rule);
   }
 
   p {
-    margin: 0 0 0.2rem;
+    margin: 0 0 0.3rem;
   }
 
   .title {
-    font-weight: 650;
+    font-family: var(--font-serif);
+    font-size: var(--text-md);
+    font-weight: 500;
     line-height: 1.35;
   }
 
+  .authors {
+    font-size: 0.97rem;
+    color: var(--fg-secondary);
+  }
+
   strong {
-    font-weight: 650;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .venue {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.75rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    margin-bottom: 0.55rem;
   }
 
   .note {
-    margin-left: 0.6rem;
     color: var(--accent);
-    font-weight: 600;
+    font-weight: 500;
   }
 
-  .links {
-    margin-block: 0.5rem;
-  }
-
-  .small {
-    font-size: var(--text-sm);
+  .footnote {
+    margin: 0.55rem 0 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
   }
 </style>

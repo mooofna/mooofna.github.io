@@ -1,0 +1,113 @@
+---
+interface Item {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  items: readonly Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<aside class="editorial-rail" aria-label="On this page">
+  <nav class="margin-nav" aria-label="Section navigation">
+    <ul>
+      {items.map((item, idx) => (
+        <li>
+          <a href={`#${item.id}`} data-rail-link={item.id} class:list={[{ active: idx === 0 }]}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</aside>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-rail-link]'));
+  if (links.length > 0) {
+    const sections = links
+      .map((a) => ({ id: a.dataset.railLink!, el: document.getElementById(a.dataset.railLink!) }))
+      .filter((s): s is { id: string; el: HTMLElement } => s.el !== null);
+
+    const setActive = (id: string) => {
+      for (const link of links) {
+        link.classList.toggle('active', link.dataset.railLink === id);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target.id) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-12% 0px -65% 0px', threshold: 0 }
+    );
+
+    for (const s of sections) observer.observe(s.el);
+  }
+</script>
+
+<style>
+  .editorial-rail {
+    display: none;
+  }
+
+  @media (min-width: 74rem) {
+    .editorial-rail {
+      display: block;
+      position: sticky;
+      top: calc(var(--header-height) + 3.25rem);
+      padding-top: 0.25rem;
+    }
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  a {
+    position: relative;
+    display: block;
+    padding-left: 0.85rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.48em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  a:hover {
+    color: var(--fg);
+  }
+
+  a.active {
+    color: var(--fg);
+  }
+
+  a.active::before {
+    opacity: 1;
+  }
+</style>
