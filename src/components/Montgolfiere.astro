@@ -1,0 +1,1538 @@
+---
+/*
+ * Subtle 19th-century copperplate Montgolfiere for wide desktop viewports.
+ *
+ * Calm and unobtrusive while reading (one finely engraved balloon with a steady
+ * living pilot flame drifting slowly in the open right margin). Rewards attentive
+ * visitors with a miniature antique world:
+ *   - Real 19th-century copperplate engraving sprites for the Romantic traveler
+ *     inside the wicker basket (calm, spyglass at eye, 2-frame waving, pulling
+ *     the burner valve cord, and bracing against wind), clipped cleanly behind
+ *     the woven wicker basket rim.
+ *   - Always-on living pilot flame driving buoyancy, calm thermal climb when
+ *     clicking or holding the burner, and a playful off-the-top to bottom
+ *     reappearance loop if flown all the way out the top.
+ *   - Unhurried curved thermal flight arcs with subtle copperplate slipstream
+ *     lines and generous lingering grace window after leaving hover anchors.
+ *   - Smooth phase-accumulated 2D vector crown pennant reacting to horizontal,
+ *     vertical, and wind airflow without jitter.
+ *   - Minimal viewport-anchored Newsreader italic typewriter whisper (no box
+ *     or bubble), scaled to traveler size on deep zoom, staying stationary and
+ *     fading softly if wind blows the balloon away.
+ *   - Deep zoom detection with an attentive pause before waving and speaking.
+ */
+---
+
+<div class="montgolfiere-stage no-print" aria-hidden="true" data-montgolfiere-stage>
+  <!-- Delicate viewport-space copperplate air-stream and wind-gust lines -->
+  <svg class="wind-canvas" data-wind-canvas xmlns="http://www.w3.org/2000/svg" fill="none"></svg>
+
+  <!-- Minimal viewport-anchored Newsreader italic whisper (stationary in wind, soft fade) -->
+  <div class="whisper-wrap" data-whisper-wrap>
+    <span class="whisper-text" data-whisper-text></span>
+  </div>
+
+  <div class="montgolfiere-vessel" data-montgolfiere-vessel>
+    <img
+      class="layer glow glow-light"
+      src="/assets/montgolfiere/glow-light.webp"
+      alt=""
+      width="265"
+      height="436"
+      decoding="async"
+      loading="lazy"
+      data-layer="glow-light"
+    />
+    <img
+      class="layer glow glow-dark"
+      src="/assets/montgolfiere/glow-dark.webp"
+      alt=""
+      width="265"
+      height="436"
+      decoding="async"
+      loading="lazy"
+      data-layer="glow-dark"
+    />
+    <img
+      class="layer plate plate-light"
+      src="/assets/montgolfiere/plate-light.webp"
+      alt=""
+      width="265"
+      height="436"
+      decoding="async"
+      loading="lazy"
+    />
+    <img
+      class="layer plate plate-dark"
+      src="/assets/montgolfiere/plate-dark.webp"
+      alt=""
+      width="265"
+      height="436"
+      decoding="async"
+      loading="lazy"
+    />
+
+    <svg
+      class="layer details"
+      viewBox="0 0 194 320"
+      width="194"
+      height="320"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <radialGradient id="mg-flame-outer" cx="50%" cy="68%" r="55%">
+          <stop offset="0%" stop-color="#ffe18c" stop-opacity="0.96"></stop>
+          <stop offset="50%" stop-color="#e88a2a" stop-opacity="0.9"></stop>
+          <stop offset="100%" stop-color="#c95b14" stop-opacity="0"></stop>
+        </radialGradient>
+        <radialGradient id="mg-flame-core" cx="50%" cy="65%" r="50%">
+          <stop offset="0%" stop-color="#fffbe0" stop-opacity="0.99"></stop>
+          <stop offset="68%" stop-color="#ffce66" stop-opacity="0.78"></stop>
+          <stop offset="100%" stop-color="#f0902c" stop-opacity="0"></stop>
+        </radialGradient>
+        <radialGradient id="mg-ring-warmth" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f29d38" stop-opacity="0.42"></stop>
+          <stop offset="100%" stop-color="#f29d38" stop-opacity="0"></stop>
+        </radialGradient>
+        <!-- Clips the antique traveler's waist cleanly inside the woven wicker basket rim -->
+        <clipPath id="mg-basket-clip">
+          <path d="M 42 232 L 152 232 L 152 282.8 Q 97 289.2 42 282.8 Z"></path>
+        </clipPath>
+      </defs>
+
+      <!-- Smooth 2D vector ETH-blue silk swallowtail pennant anchored at the crown finial ring -->
+      <g data-pennant-pivot transform="translate(97 13.2)">
+        <path
+          class="pennant"
+          data-pennant
+          d="M 0 -1.1 Q 10 -2.4 20 -1.2 L 16 0.4 L 20.4 2.0 Q 10 1.6 0 1.1 Z"
+        ></path>
+      </g>
+
+      <!-- Always-living warm burner flame, ring reflection, and rising embers -->
+      <g class="burner-group" data-burner-group opacity="0.44">
+        <ellipse cx="96.6" cy="253" rx="15" ry="5.5" fill="url(#mg-ring-warmth)"></ellipse>
+        <g data-flame-pivot transform="translate(96.6 236.5)">
+          <ellipse cx="0" cy="-2.2" rx="5.5" ry="8.8" fill="url(#mg-flame-outer)"></ellipse>
+          <ellipse cx="0" cy="-1.2" rx="2.8" ry="5.1" fill="url(#mg-flame-core)"></ellipse>
+        </g>
+        <circle class="ember" data-ember="0" cx="95.2" cy="229" r="0.95" fill="#ffd478"></circle>
+        <circle class="ember" data-ember="1" cx="98.1" cy="226" r="0.78" fill="#f5a642"></circle>
+        <circle class="ember" data-ember="2" cx="96.4" cy="224" r="0.68" fill="#ffe4a1"></circle>
+        <circle class="ember" data-ember="3" cx="97.4" cy="222" r="0.62" fill="#ffbe55"></circle>
+        <circle class="ember" data-ember="4" cx="95.0" cy="220" r="0.58" fill="#ffe8b0"></circle>
+      </g>
+
+      <!-- Burner valve pull-cord hanging down from the load ring beside the traveler's right hand -->
+      <path
+        class="valve-cord"
+        data-valve-cord
+        d="M 102.2 254.5 Q 103.0 262.5 101.8 270.0"
+        stroke-width="0.75"
+        stroke-linecap="round"
+      ></path>
+      <circle class="valve-knob" data-valve-knob cx="101.8" cy="270.6" r="1.0"></circle>
+
+      <!-- Authentic 19th-century copperplate traveler sprites clipped inside the wicker basket -->
+      <g clip-path="url(#mg-basket-clip)">
+        <g data-trav-rig transform="translate(94 287)">
+          <!-- Light-theme copperplate sprites -->
+          <g class="trav-theme trav-theme-light">
+            <image
+              class="trav-sprite active"
+              data-pose="calm"
+              href="/assets/montgolfiere/trav-calm-light.webp"
+              x="-22.5"
+              y="-41.6"
+              width="45"
+              height="45"
+            />
+            <image
+              class="trav-sprite"
+              data-pose="spyglass"
+              href="/assets/montgolfiere/trav-spyglass-light.webp"
+              x="-22.5"
+              y="-41.6"
+              width="45"
+              height="45"
+            />
+            <image
+              class="trav-sprite"
+              data-pose="wave1"
+              href="/assets/montgolfiere/trav-wave1-light.webp"
+              x="-22.5"
+              y="-41.6"
+              width="45"
+              height="45"
+            />
+            <image
+              class="trav-sprite"
+              data-pose="wave2"
+              href="/assets/montgolfiere/trav-wave2-light.webp"
+              x="-22.5"
+              y="-41.6"
+              width="45"
+              height="45"
+            />
+            <image
+              class="trav-sprite"
+              data-pose="cord"
+              href="/assets/montgolfiere/trav-cord-light.webp"
+              x="-22.5"
+              y="-41.6"
+              width="45"
+              height="45"
+            />
+            <image
+              class="trav-sprite"
+              data-pose="brace"
+              href="/assets/montgolfiere/trav-brace-light.webp"
+              x="-22.5"
+              y="-41.6"
+              width="45"
+              height="45"
+            />
+          </g>
+
+          <!-- Dark-theme copperplate sprites (true-polarity parchment & silver etching) -->
+          <g class="trav-theme trav-theme-dark">
+            <image
+              class="trav-sprite active"
+              data-pose="calm"
+              href="/assets/montgolfiere/trav-calm-dark.webp"
+              x="-22.5"
+              y="-41.6"
+              width="45"
+              height="45"
+            />
+            <image
+              class="trav-sprite"
+              data-pose="spyglass"
+              href="/assets/montgolfiere/trav-spyglass-dark.webp"
+              x="-22.5"
+              y="-41.6"
+              width="45"
+              height="45"
+            />
+            <image
+              class="trav-sprite"
+              data-pose="wave1"
+              href="/assets/montgolfiere/trav-wave1-dark.webp"
+              x="-22.5"
+              y="-41.6"
+              width="45"
+              height="45"
+            />
+            <image
+              class="trav-sprite"
+              data-pose="wave2"
+              href="/assets/montgolfiere/trav-wave2-dark.webp"
+              x="-22.5"
+              y="-41.6"
+              width="45"
+              height="45"
+            />
+            <image
+              class="trav-sprite"
+              data-pose="cord"
+              href="/assets/montgolfiere/trav-cord-dark.webp"
+              x="-22.5"
+              y="-41.6"
+              width="45"
+              height="45"
+            />
+            <image
+              class="trav-sprite"
+              data-pose="brace"
+              href="/assets/montgolfiere/trav-brace-dark.webp"
+              x="-22.5"
+              y="-41.6"
+              width="45"
+              height="45"
+            />
+          </g>
+        </g>
+      </g>
+
+      <!-- Tiny falling ballast dust specks when tapping the envelope canopy -->
+      <g data-ballast-group>
+        <circle
+          class="ballast-speck"
+          data-ballast="0"
+          cx="92"
+          cy="296"
+          r="1.0"
+          opacity="0"
+        ></circle>
+        <circle
+          class="ballast-speck"
+          data-ballast="1"
+          cx="98"
+          cy="298"
+          r="0.85"
+          opacity="0"
+        ></circle>
+        <circle
+          class="ballast-speck"
+          data-ballast="2"
+          cx="95"
+          cy="300"
+          r="0.75"
+          opacity="0"
+        ></circle>
+      </g>
+
+      <!-- Intentional hidden clickable hit zones (strictly inside the balloon silhouette) -->
+      <ellipse
+        class="hit-zone hit-canopy"
+        data-hit="canopy"
+        cx="97"
+        cy="112"
+        rx="78"
+        ry="92"
+        fill="transparent"
+      ></ellipse>
+      <rect
+        class="hit-zone hit-burner"
+        data-hit="burner"
+        x="71"
+        y="212"
+        width="52"
+        height="38"
+        rx="12"
+        fill="transparent"
+      ></rect>
+      <rect
+        class="hit-zone hit-traveler"
+        data-hit="traveler"
+        x="66"
+        y="250"
+        width="62"
+        height="58"
+        rx="14"
+        fill="transparent"
+      ></rect>
+    </svg>
+  </div>
+</div>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-montgolfiere-stage]');
+  const vessel = document.querySelector<HTMLElement>('[data-montgolfiere-vessel]');
+  const windCanvas = document.querySelector<SVGSVGElement>('[data-wind-canvas]');
+  const whisperWrap = document.querySelector<HTMLElement>('[data-whisper-wrap]');
+  const whisperText = document.querySelector<HTMLElement>('[data-whisper-text]');
+  const glowLight = document.querySelector<HTMLElement>('[data-layer="glow-light"]');
+  const glowDark = document.querySelector<HTMLElement>('[data-layer="glow-dark"]');
+  const pennantPivot = document.querySelector<SVGGElement>('[data-pennant-pivot]');
+  const pennant = document.querySelector<SVGPathElement>('[data-pennant]');
+  const burnerGroup = document.querySelector<SVGGElement>('[data-burner-group]');
+  const flamePivot = document.querySelector<SVGGElement>('[data-flame-pivot]');
+  const valveCord = document.querySelector<SVGPathElement>('[data-valve-cord]');
+  const valveKnob = document.querySelector<SVGCircleElement>('[data-valve-knob]');
+  const travRig = document.querySelector<SVGGElement>('[data-trav-rig]');
+  const travSprites = Array.from(document.querySelectorAll<SVGImageElement>('.trav-sprite'));
+  const embers = Array.from(document.querySelectorAll<SVGCircleElement>('[data-ember]'));
+  const ballasts = Array.from(document.querySelectorAll<SVGCircleElement>('[data-ballast]'));
+
+  if (stage && vessel && windCanvas) {
+    const DESKTOP_MIN = 1184;
+    const VESSEL_W = 88;
+    const VESSEL_H = 144.8;
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    type FlightState =
+      'idle' | 'noticed' | 'approaching' | 'lingering' | 'bored' | 'returning' | 'wrapping';
+    type PoseKey = 'calm' | 'spyglass' | 'wave1' | 'wave2' | 'cord' | 'brace';
+
+    let state: FlightState = 'idle';
+    let stateTime = 0;
+    let activeAnchor: HTMLElement | null = null;
+    let visitAnchor: HTMLElement | null = null;
+    let leaveGraceRemaining = 0;
+    let pendingAnchor: HTMLElement | null = null;
+    let hoverTimer: number | null = null;
+
+    // Graceful shallow curved flight path
+    let arcStartX = 0;
+    let arcStartY = 0;
+    let arcEndX = 0;
+    let arcEndY = 0;
+    let arcProgress = 0;
+    let arcDuration = 2.6;
+
+    // Always-living fire, unhurried burner climb, and periodic thermal cord-pulls
+    let thermalTimer = 7.5 + Math.random() * 4.5;
+    let thermalCordRemaining = 0;
+    let thermalBurnRemaining = 0;
+    let manualBurnRemaining = 0;
+    let holdingBurner = false;
+    let themeBurnRemaining = 0;
+    let freeClimbOffset = 0; // driven ONLY by the burner / canopy ballast, never by cursor wind!
+
+    // Interactive timers
+    let windBraceRemaining = 0;
+    let waveRemaining = 0;
+    let ballastTime = -1;
+    let wrapPauseRemaining = 0;
+    let wrapGreetPending = false;
+    let wrapRising = false;
+
+    // Deep zoom detection with attentive pause before speaking
+    let zoomDeep = false;
+    let zoomSettled = false;
+    let zoomGreeted = false;
+    let zoomSettleTimer: number | null = null;
+    let zoomSpeakTimer: number | null = null;
+    const initialDpr = window.devicePixelRatio || 1;
+
+    // Minimal viewport-anchored typewriter whisper (no box, no pop; fades softly in wind)
+    let whisperOpen = false;
+    let whisperAnchorX = 0;
+    let whisperAnchorY = 0;
+    let typeTimer: number | null = null;
+    let whisperCloseTimer: number | null = null;
+    let whisperIdx = 0;
+
+    const calmLines = [
+      'Quiet air up here.',
+      'Clear skies over the Limmat.',
+      'A fine vantage above the mist.',
+      'The burner runs wonderfully warm.',
+      'Nothing rushes in a calm breeze.'
+    ];
+    const wrapLines = ['Back around, then.', 'Rather chilly up there.', 'Lovely detour.'];
+
+    // Wind gust & slipstream line pool
+    interface WindStroke {
+      el: SVGPathElement;
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      len: number;
+      curve: number;
+      age: number;
+      life: number;
+      alpha: number;
+    }
+    const windStrokes: WindStroke[] = [];
+    let slipstreamCooldown = 0;
+    let gustCooldown = 0;
+
+    // Kinematics
+    let x = 0;
+    let y = 0;
+    let vx = 0;
+    let vy = 0;
+    let windVx = 0;
+    let windVy = 0;
+    let tilt = 0;
+    let burner = 0.38;
+    let vesselOpacity = 0.84;
+
+    // Smooth low-pass filtered 2D flag state with continuous phase accumulator (zero jitter!)
+    let smoothAirX = 24;
+    let smoothAirY = 2;
+    let flagAngleDeg = 0;
+    let flagPhase = 0;
+    let currentPose: PoseKey = 'calm';
+
+    // Pointer tracking for "Play God" wind gusts
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let prevPointerX = -9999;
+    let prevPointerY = -9999;
+    let prevPointerT = 0;
+    let lastAnchorMove = 0;
+
+    let initialized = false;
+    let rafId: number | null = null;
+    let lastFrame = 0;
+
+    const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    const smoothstep = (t: number) => {
+      const c = clamp(t, 0, 1);
+      return c * c * (3 - 2 * c);
+    };
+
+    const setPose = (pose: PoseKey) => {
+      if (pose === currentPose) return;
+      currentPose = pose;
+      for (const img of travSprites) {
+        img.classList.toggle('active', img.dataset.pose === pose);
+      }
+    };
+
+    const clearWhisperTimers = () => {
+      if (typeTimer !== null) {
+        window.clearTimeout(typeTimer);
+        typeTimer = null;
+      }
+      if (whisperCloseTimer !== null) {
+        window.clearTimeout(whisperCloseTimer);
+        whisperCloseTimer = null;
+      }
+    };
+
+    const closeWhisper = () => {
+      clearWhisperTimers();
+      whisperOpen = false;
+      whisperWrap?.classList.remove('visible');
+    };
+
+    const speak = (text: string, holdMs = 3400) => {
+      if (!whisperWrap || !whisperText || state === 'wrapping') return;
+      clearWhisperTimers();
+
+      // Anchor tightly beside the traveler's head in viewport space (stays stationary during wind)
+      const colRight = getColumnRight();
+      const headY = y + VESSEL_H * 0.81;
+      const placeOnRight = x < colRight + 130;
+      const bx = placeOnRight ? x + VESSEL_W - 10 : x + 10;
+      const by = clamp(headY, 72, window.innerHeight - 30);
+
+      whisperAnchorX = bx;
+      whisperAnchorY = by;
+      whisperWrap.style.left = `${bx.toFixed(1)}px`;
+      whisperWrap.style.top = `${by.toFixed(1)}px`;
+      whisperWrap.classList.toggle('on-right', placeOnRight);
+      whisperWrap.classList.toggle('zoomed-scale', zoomDeep);
+      whisperText.textContent = '';
+      whisperWrap.classList.add('visible');
+      whisperOpen = true;
+
+      // Procedural typewriter reveal character by character
+      let idx = 0;
+      const stepType = () => {
+        if (!whisperOpen) return;
+        idx++;
+        whisperText.textContent = text.slice(0, idx);
+        if (idx < text.length) {
+          const ch = text[idx - 1];
+          const pause = ch === ',' || ch === '.' || ch === '!' || ch === '?' ? 145 : 38;
+          typeTimer = window.setTimeout(stepType, pause);
+        } else {
+          whisperCloseTimer = window.setTimeout(closeWhisper, holdMs);
+        }
+      };
+      typeTimer = window.setTimeout(stepType, 55);
+    };
+
+    const spawnWindStroke = (
+      sx: number,
+      sy: number,
+      svx: number,
+      svy: number,
+      len: number,
+      life: number,
+      alpha: number
+    ) => {
+      if (windStrokes.length >= 10) return;
+      const path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('class', 'wind-stroke');
+      windCanvas.appendChild(path);
+      windStrokes.push({
+        el: path,
+        x: sx,
+        y: sy,
+        vx: svx,
+        vy: svy,
+        len,
+        curve: (Math.random() - 0.5) * 18,
+        age: 0,
+        life,
+        alpha
+      });
+    };
+
+    const syncWindCanvasSize = () => {
+      windCanvas.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+    };
+    syncWindCanvasSize();
+
+    const getColumnRight = (): number => {
+      const main = document.querySelector<HTMLElement>('.editorial-main');
+      if (main) return main.getBoundingClientRect().right;
+      return window.innerWidth * 0.5 + 330;
+    };
+
+    const getHomePos = (): { hx: number; hy: number } => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const colRight = getColumnRight();
+      const gutterWidth = Math.max(0, vw - colRight);
+      const centeredX = colRight + gutterWidth * 0.5 - VESSEL_W * 0.5;
+      const hx = clamp(centeredX, colRight + 26, vw - VESSEL_W - 22);
+      const baseTop = clamp(vh * 0.28, 150, 275);
+      const scrollDrift = clamp(-window.scrollY * 0.03, -32, 0);
+      const hy = clamp(baseTop + scrollDrift, 84, vh - VESSEL_H - 48);
+      return { hx, hy };
+    };
+
+    const getAnchorWaypoint = (
+      el: HTMLElement
+    ): { tx: number; ty: number; ax: number; ay: number } => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const rect = el.getBoundingClientRect();
+      const colRight = getColumnRight();
+      const ax = rect.left + rect.width * 0.5;
+      const ay = rect.top + rect.height * 0.5;
+
+      let tx = colRight + 20;
+      let ty = clamp(ay - VESSEL_H * 0.55, 72, vh - VESSEL_H - 36);
+      if (el.matches('.portrait')) {
+        const idText = document.querySelector<HTMLElement>('.identity-text');
+        const quickLinks = document.querySelector<HTMLElement>('.quick-links');
+        const textRight = idText ? idText.getBoundingClientRect().right : colRight;
+        const openIdentityX = Math.max(textRight + 24, colRight - VESSEL_W + 4);
+        if (openIdentityX + VESSEL_W <= colRight + 32 && colRight - textRight >= VESSEL_W + 24) {
+          tx = openIdentityX;
+        } else {
+          tx = colRight + 18;
+        }
+        const hairlineTop = quickLinks ? quickLinks.getBoundingClientRect().top : rect.bottom + 24;
+        ty = clamp(hairlineTop - VESSEL_H - 12, 62, vh - VESSEL_H - 36);
+      }
+
+      tx = clamp(tx, colRight - VESSEL_W - 4, vw - VESSEL_W - 18);
+      return { tx, ty, ax, ay };
+    };
+
+    const beginArc = (tx: number, ty: number, duration: number) => {
+      arcStartX = x;
+      arcStartY = y;
+      arcEndX = tx;
+      arcEndY = ty;
+      arcProgress = 0;
+      arcDuration = duration;
+    };
+
+    const setState = (next: FlightState) => {
+      state = next;
+      stateTime = 0;
+      if (next === 'noticed') {
+        thermalCordRemaining = 0.6;
+        freeClimbOffset = 0;
+      } else if (next === 'approaching' && visitAnchor) {
+        const wp = getAnchorWaypoint(visitAnchor);
+        const dist = Math.hypot(wp.tx - x, wp.ty - y);
+        beginArc(wp.tx, wp.ty, clamp(dist / 72, 1.9, 3.2));
+      } else if (next === 'bored') {
+        thermalCordRemaining = 0.6;
+      } else if (next === 'returning') {
+        const { hx, hy } = getHomePos();
+        const dist = Math.hypot(hx - x, hy - y);
+        beginArc(hx, hy, clamp(dist / 64, 2.1, 3.5));
+      } else if (next === 'wrapping') {
+        closeWhisper();
+        wrapPauseRemaining = 1.25;
+        freeClimbOffset = 0;
+        vx = 0;
+        vy = 0;
+        windVx = 0;
+        windVy = 0;
+        vessel.style.opacity = '0';
+      }
+    };
+
+    const clearHoverTimer = () => {
+      if (hoverTimer !== null) {
+        window.clearTimeout(hoverTimer);
+        hoverTimer = null;
+      }
+      pendingAnchor = null;
+    };
+
+    const onAnchorEnter = (el: HTMLElement) => {
+      if (reducedMotion.matches || window.innerWidth < DESKTOP_MIN || state === 'wrapping') return;
+      clearHoverTimer();
+      pendingAnchor = el;
+      lastAnchorMove = performance.now();
+      hoverTimer = window.setTimeout(() => {
+        if (pendingAnchor !== el) return;
+        activeAnchor = el;
+        visitAnchor = el;
+        leaveGraceRemaining = 5.2;
+        lastAnchorMove = performance.now();
+        if (state !== 'lingering' && state !== 'approaching') {
+          setState('noticed');
+        }
+      }, 460);
+    };
+
+    const onAnchorLeave = (el: HTMLElement) => {
+      if (pendingAnchor === el) clearHoverTimer();
+      if (activeAnchor === el) {
+        activeAnchor = null;
+        leaveGraceRemaining = 5.2;
+      }
+    };
+
+    const anchors = Array.from(
+      document.querySelectorAll<HTMLElement>('.portrait, a[href^="mailto:"]')
+    );
+    for (const el of anchors) {
+      el.addEventListener('pointerenter', () => onAnchorEnter(el));
+      el.addEventListener('pointerleave', () => onAnchorLeave(el));
+      el.addEventListener('pointermove', () => {
+        if (activeAnchor === el) lastAnchorMove = performance.now();
+      });
+    }
+
+    // Intentional hidden clickable zones inside the balloon silhouette
+    const hitCanopy = document.querySelector<SVGElement>('[data-hit="canopy"]');
+    const hitBurner = document.querySelector<SVGElement>('[data-hit="burner"]');
+    const hitTraveler = document.querySelector<SVGElement>('[data-hit="traveler"]');
+
+    hitBurner?.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      if (state === 'wrapping') return;
+      holdingBurner = true;
+      manualBurnRemaining = 2.0;
+      waveRemaining = 0;
+      thermalCordRemaining = 0.72;
+      // Gentle, realistic buoyant climb (holding or pumping steadily climbs freely off the top!)
+      freeClimbOffset -= 24;
+      windVy = clamp(windVy - 14, -44, 44);
+      if (Math.random() < 0.3 && !whisperOpen) speak('Higher we go.', 2200);
+    });
+    window.addEventListener('pointerup', () => {
+      holdingBurner = false;
+    });
+
+    hitTraveler?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (state === 'wrapping') return;
+      waveRemaining = 2.8;
+      const line = zoomDeep
+        ? 'Looking closely, I see.'
+        : calmLines[whisperIdx++ % calmLines.length];
+      speak(line, 3400);
+    });
+
+    hitCanopy?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (state === 'wrapping') return;
+      freeClimbOffset -= 14;
+      windVy = clamp(windVy - 12, -44, 44);
+      windVx += (Math.random() - 0.5) * 16;
+      ballastTime = 0;
+    });
+
+    // Cursor wind ("Play God"): playful horizontal gusts, restrained vertical response, strong home gravity!
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        const now = performance.now();
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        if (prevPointerT > 0 && initialized && !reducedMotion.matches && state !== 'wrapping') {
+          const dtMs = Math.max(8, now - prevPointerT);
+          const dx = pointerX - prevPointerX;
+          const dy = pointerY - prevPointerY;
+          const cursorSpeed = (Math.hypot(dx, dy) / dtMs) * 1000;
+
+          const cx = x + VESSEL_W * 0.5;
+          const cy = y + VESSEL_H * 0.48;
+          const dist = Math.hypot(pointerX - cx, pointerY - cy);
+
+          if (dist < 150 && cursorSpeed > 420) {
+            const proximity = 1 - dist / 150;
+            const strength = clamp((cursorSpeed - 420) / 1400, 0, 1) * proximity;
+            const inv = 1 / Math.max(1, Math.hypot(dx, dy));
+            const dirX = dx * inv;
+            const dirY = dy * inv;
+
+            // Left/right wind stays responsive; vertical wind is lively and expressive yet bounded by elastic home gravity
+            windVx = clamp(windVx + dirX * strength * 92, -145, 145);
+            windVy = clamp(windVy + dirY * strength * 62, -98, 98);
+
+            if (strength > 0.25) {
+              windBraceRemaining = Math.max(windBraceRemaining, 1.4);
+              // Fade stationary text cleanly if wind hits
+              if (whisperOpen) closeWhisper();
+
+              if (gustCooldown <= 0) {
+                gustCooldown = 0.14;
+                for (let k = 0; k < 2; k++) {
+                  const off = (k === 0 ? -1 : 1) * (20 + Math.random() * 26);
+                  spawnWindStroke(
+                    cx - dirX * 48 + -dirY * off,
+                    cy - dirY * 48 + dirX * off,
+                    dirX * (155 + strength * 130),
+                    dirY * (120 + strength * 90),
+                    34 + strength * 26,
+                    0.56 + Math.random() * 0.2,
+                    0.24 + strength * 0.15
+                  );
+                }
+              }
+            }
+          }
+        }
+        prevPointerX = pointerX;
+        prevPointerY = pointerY;
+        prevPointerT = now;
+      },
+      { passive: true }
+    );
+
+    // Deep zoom detection: triggers ONLY when zoomed in deeply AND settled attentively (~1.15s)
+    const clearZoomTimers = () => {
+      if (zoomSettleTimer !== null) {
+        window.clearTimeout(zoomSettleTimer);
+        zoomSettleTimer = null;
+      }
+      if (zoomSpeakTimer !== null) {
+        window.clearTimeout(zoomSpeakTimer);
+        zoomSpeakTimer = null;
+      }
+    };
+
+    const onViewportZoomChange = () => {
+      const pinchScale = window.visualViewport?.scale ?? 1;
+      const dprRatio = (window.devicePixelRatio || 1) / initialDpr;
+      const deeplyZoomed = pinchScale >= 1.85 || dprRatio >= 1.65;
+
+      if (!deeplyZoomed) {
+        clearZoomTimers();
+        zoomDeep = false;
+        zoomSettled = false;
+        zoomGreeted = false;
+        return;
+      }
+
+      zoomDeep = true;
+      if (!zoomGreeted) {
+        clearZoomTimers();
+        zoomSettleTimer = window.setTimeout(() => {
+          zoomSettled = true;
+          waveRemaining = 4.2;
+          zoomGreeted = true;
+          zoomSpeakTimer = window.setTimeout(() => {
+            if (zoomDeep && state !== 'wrapping') {
+              speak('Oh, hello up there.', 3600);
+            }
+          }, 420);
+        }, 1150);
+      }
+    };
+
+    window.visualViewport?.addEventListener('resize', onViewportZoomChange);
+    window.visualViewport?.addEventListener('scroll', onViewportZoomChange);
+    window.addEventListener('resize', () => {
+      syncWindCanvasSize();
+      onViewportZoomChange();
+    });
+
+    // Warm lantern puff when switching to dark mode
+    const themeObserver = new MutationObserver(() => {
+      if (document.documentElement.dataset.theme === 'dark' && !reducedMotion.matches) {
+        themeBurnRemaining = 2.0;
+        thermalCordRemaining = 0.55;
+      }
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+
+    const renderStatic = () => {
+      const { hx, hy } = getHomePos();
+      x = hx;
+      y = hy;
+      vessel.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      vessel.style.opacity = '0.84';
+      setPose('calm');
+      if (glowLight) glowLight.style.opacity = '0.32';
+      if (glowDark) glowDark.style.opacity = '0.36';
+      if (burnerGroup) burnerGroup.setAttribute('opacity', '0.52');
+    };
+
+    const tick = (now: number) => {
+      rafId = null;
+      if (window.innerWidth < DESKTOP_MIN) return;
+      if (reducedMotion.matches) {
+        renderStatic();
+        return;
+      }
+
+      const dt = lastFrame ? Math.min((now - lastFrame) / 1000, 0.05) : 0.016;
+      lastFrame = now;
+      const t = now * 0.001;
+      stateTime += dt;
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const { hx, hy } = getHomePos();
+      if (!initialized) {
+        x = hx;
+        y = hy;
+        initialized = true;
+      }
+
+      // Funny off-the-top -> pause -> reappear-from-bottom loop (when flown up via the burner!)
+      if (state === 'wrapping') {
+        wrapPauseRemaining -= dt;
+        if (wrapPauseRemaining <= 0) {
+          x = hx;
+          y = vh + 18;
+          vx = 0;
+          vy = -44;
+          windVx = 0;
+          windVy = 0;
+          freeClimbOffset = 0;
+          wrapGreetPending = true;
+          wrapRising = true;
+          setState('idle');
+        }
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+
+      // Tick timers
+      if (thermalCordRemaining > 0) thermalCordRemaining = Math.max(0, thermalCordRemaining - dt);
+      if (thermalBurnRemaining > 0) thermalBurnRemaining = Math.max(0, thermalBurnRemaining - dt);
+      if (manualBurnRemaining > 0) manualBurnRemaining = Math.max(0, manualBurnRemaining - dt);
+      if (themeBurnRemaining > 0) themeBurnRemaining = Math.max(0, themeBurnRemaining - dt);
+      if (windBraceRemaining > 0) windBraceRemaining = Math.max(0, windBraceRemaining - dt);
+      if (waveRemaining > 0) waveRemaining = Math.max(0, waveRemaining - dt);
+      if (slipstreamCooldown > 0) slipstreamCooldown = Math.max(0, slipstreamCooldown - dt);
+      if (gustCooldown > 0) gustCooldown = Math.max(0, gustCooldown - dt);
+
+      // Calm, buoyant upward ascent while holding burner; gentle cooling descent after release
+      if (holdingBurner) {
+        freeClimbOffset -= 50 * dt;
+        windVy = clamp(windVy - 16 * dt, -48, 48);
+      } else if (manualBurnRemaining <= 0 && freeClimbOffset < 0) {
+        freeClimbOffset = Math.min(0, freeClimbOffset + 12 * dt);
+      }
+
+      // Periodic living thermal rhythm while idling
+      if (state === 'idle') {
+        thermalTimer -= dt;
+        if (thermalTimer <= 0) {
+          thermalCordRemaining = 0.72;
+          thermalBurnRemaining = 2.4;
+          thermalTimer = 11 + Math.random() * 6;
+        }
+      }
+
+      const thermalPhase = t * 0.52;
+      const bobX = Math.sin(t * 0.31) * 4.2 + Math.cos(t * 0.17) * 1.9;
+      const bobY = Math.sin(thermalPhase) * 5.6 + Math.cos(t * 0.24) * 2.0;
+
+      // Always-on living pilot flame
+      const pilotHeartbeat = 0.38 + Math.max(0, Math.cos(thermalPhase)) * 0.11;
+      const periodicBurn =
+        thermalBurnRemaining > 0 ? Math.sin((thermalBurnRemaining / 2.4) * Math.PI) * 0.44 : 0;
+      const themeBurn =
+        themeBurnRemaining > 0 ? Math.sin((themeBurnRemaining / 2.0) * Math.PI) * 0.58 : 0;
+      const manualBurn = holdingBurner
+        ? 0.96
+        : manualBurnRemaining > 0
+          ? Math.sin((manualBurnRemaining / 2.0) * Math.PI) * 0.85
+          : 0;
+
+      let desiredX = hx + bobX;
+      let desiredY = hy + bobY - periodicBurn * 12 + freeClimbOffset;
+      let targetBurner = Math.max(pilotHeartbeat, pilotHeartbeat + periodicBurn, themeBurn);
+      let targetOpacity = 0.84;
+      let desiredPose: PoseKey = thermalCordRemaining > 0 ? 'cord' : 'calm';
+
+      const cx = x + VESSEL_W * 0.5;
+      const cy = y + VESSEL_H * 0.55;
+      const pointerDist = Math.hypot(pointerX - cx, pointerY - cy);
+      const userInspecting = pointerDist < 120 || zoomDeep;
+      if (pointerDist < 95 || zoomDeep) {
+        targetOpacity = 0.97;
+      }
+
+      if (wrapGreetPending && y < vh - VESSEL_H * 1.2) {
+        wrapGreetPending = false;
+        waveRemaining = 2.6;
+        speak(wrapLines[Math.floor(Math.random() * wrapLines.length)], 3200);
+      }
+      if (wrapRising && Math.abs(y - hy) < 22) {
+        wrapRising = false;
+      }
+
+      // Calm antique wave cadence (~2.6 Hz, solid zero-blink cut!)
+      const waveFrame: PoseKey = Math.floor(t * 2.6) % 2 === 0 ? 'wave1' : 'wave2';
+
+      if (state === 'noticed') {
+        targetOpacity = 0.96;
+        targetBurner = Math.max(targetBurner, 0.86);
+        desiredY = y - 6;
+        desiredPose = stateTime < 0.45 ? 'cord' : 'spyglass';
+        if (stateTime >= 0.8) {
+          setState('approaching');
+        }
+      } else if (state === 'approaching') {
+        targetOpacity = 0.96;
+        targetBurner = Math.max(targetBurner, 0.78);
+        desiredPose = 'spyglass';
+        if (!visitAnchor) {
+          setState('bored');
+        } else {
+          const wp = getAnchorWaypoint(visitAnchor);
+          arcEndX = wp.tx;
+          arcEndY = wp.ty;
+          arcProgress = Math.min(1, arcProgress + dt / arcDuration);
+          const s = smoothstep(arcProgress);
+          const arcLift = Math.sin(s * Math.PI) * 26;
+          desiredX = lerp(arcStartX, arcEndX, s) + bobX * 0.3;
+          desiredY = lerp(arcStartY, arcEndY, s) - arcLift + bobY * 0.3 + freeClimbOffset;
+
+          if (arcProgress >= 1 && Math.hypot(desiredX - x, desiredY - y) < 7) {
+            setState('lingering');
+          }
+        }
+      } else if (state === 'lingering') {
+        targetOpacity = 0.97;
+        if (!visitAnchor) {
+          setState('bored');
+        } else {
+          const wp = getAnchorWaypoint(visitAnchor);
+          desiredX = wp.tx + bobX * 0.5;
+          desiredY = wp.ty + bobY * 0.5 + freeClimbOffset;
+
+          const cycle = stateTime % 5.8;
+          if (cycle < 2.2) {
+            desiredPose = waveFrame;
+            targetBurner = Math.max(targetBurner, 0.52);
+          } else if (cycle < 3.0) {
+            desiredPose = 'cord';
+            targetBurner = Math.max(targetBurner, 0.76);
+          } else if (cycle < 4.5) {
+            desiredPose = 'spyglass';
+          } else {
+            desiredPose = waveFrame;
+          }
+
+          if (!activeAnchor && !userInspecting) {
+            leaveGraceRemaining -= dt;
+            if (leaveGraceRemaining <= 0) {
+              visitAnchor = null;
+              setState('bored');
+            }
+          } else if (activeAnchor && !userInspecting) {
+            const stillMs = now - lastAnchorMove;
+            if (stateTime >= 8.5 && stillMs >= 5500) {
+              activeAnchor = null;
+              visitAnchor = null;
+              setState('bored');
+            }
+          }
+        }
+      } else if (state === 'bored') {
+        targetOpacity = 0.92;
+        targetBurner = Math.max(targetBurner, 0.88);
+        desiredPose = 'cord';
+        desiredY = y - 10;
+        if (stateTime >= 0.72) {
+          setState('returning');
+        }
+      } else if (state === 'returning') {
+        targetOpacity = 0.86;
+        arcEndX = hx;
+        arcEndY = hy;
+        arcProgress = Math.min(1, arcProgress + dt / arcDuration);
+        const s = smoothstep(arcProgress);
+        const arcLift = Math.sin(s * Math.PI) * 24;
+        desiredX = lerp(arcStartX, arcEndX, s) + bobX * 0.5;
+        desiredY = lerp(arcStartY, arcEndY, s) - arcLift + bobY * 0.5 + freeClimbOffset;
+        targetBurner = Math.max(targetBurner, arcProgress < 0.45 ? 0.68 : 0.42);
+        desiredPose = 'calm';
+        if (arcProgress >= 1 && Math.hypot(desiredX - x, desiredY - y) < 8) {
+          setState('idle');
+        }
+      }
+
+      // Priority traveler reactions
+      if (manualBurn > 0) targetBurner = Math.max(targetBurner, 0.46 + manualBurn * 0.9);
+      if (windBraceRemaining > 0) {
+        desiredPose = 'brace';
+        targetBurner = Math.max(targetBurner, 0.72);
+      } else if (holdingBurner || thermalCordRemaining > 0) {
+        desiredPose = 'cord';
+      } else if (waveRemaining > 0 || (zoomDeep && zoomSettled)) {
+        desiredPose = waveFrame;
+      }
+
+      // Stronger gravitational pull toward default position (elastic wind leash so you cannot overdo it!)
+      const prevX = x;
+      const prevY = y;
+      const isTransit = state === 'approaching' || state === 'returning';
+      const followRateX = isTransit ? 4.2 : 2.9;
+      const followRateY = isTransit ? 4.2 : 3.4;
+
+      const baseVx = (desiredX - x) * followRateX;
+      const baseVy = (desiredY - y) * followRateY;
+      const baseSpeed = Math.hypot(baseVx, baseVy);
+      const maxAutoSpeed = 68;
+      const clampedAutoVx = baseSpeed > maxAutoSpeed ? (baseVx / baseSpeed) * maxAutoSpeed : baseVx;
+      const clampedAutoVy = baseSpeed > maxAutoSpeed ? (baseVy / baseSpeed) * maxAutoSpeed : baseVy;
+
+      // Faster aerodynamic damping on wind impulses so the balloon springs back playfully
+      windVx *= Math.exp(-2.35 * dt);
+      windVy *= Math.exp(-2.5 * dt);
+
+      // Soft elastic restoring resistance beyond the comfortable play zone (never hard-teleports!)
+      if (state === 'idle' && !wrapRising) {
+        const dxHome = x - hx;
+        if (Math.abs(dxHome) > 105) {
+          windVx -= Math.sign(dxHome) * (Math.abs(dxHome) - 105) * 3.8 * dt;
+        }
+        if (freeClimbOffset > -16) {
+          const dyHome = y - hy;
+          if (Math.abs(dyHome) > 110) {
+            windVy -= Math.sign(dyHome) * (Math.abs(dyHome) - 110) * 4.5 * dt;
+          }
+        }
+      }
+
+      vx = lerp(vx, clampedAutoVx + windVx, 1 - Math.exp(-5.0 * dt));
+      vy = lerp(vy, clampedAutoVy + windVy, 1 - Math.exp(-5.0 * dt));
+
+      x += vx * dt;
+      y += vy * dt;
+
+      // Soft viewport safety rails only (no abrupt jump when rising back from bottom wrap!)
+      if (state === 'idle' && !wrapRising) {
+        const colRight = getColumnRight();
+        x = clamp(x, Math.max(colRight - 42, hx - 140), Math.min(vw - VESSEL_W - 14, hx + 125));
+        if (freeClimbOffset > -16) {
+          y = clamp(y, Math.max(66, hy - 148), Math.min(vh - VESSEL_H - 18, hy + 148));
+        }
+      } else {
+        x = clamp(x, 20, vw - VESSEL_W - 14);
+      }
+
+      if (y > vh + 28 && !wrapRising) {
+        y = vh + 28;
+        vy = Math.min(vy, 0);
+      }
+      // Wrap around from top to bottom ONLY when intentionally flown off the top via the burner!
+      if (y < -VESSEL_H - 24 && freeClimbOffset <= -24) {
+        setState('wrapping');
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+
+      // Gently fade stationary whisper if balloon drifts away
+      if (whisperOpen) {
+        const curHeadX = x + VESSEL_W * 0.5;
+        const curHeadY = y + VESSEL_H * 0.81;
+        if (Math.hypot(curHeadX - whisperAnchorX, curHeadY - whisperAnchorY) > 64) {
+          closeWhisper();
+        }
+      }
+
+      const actualVx = (x - prevX) / Math.max(0.001, dt);
+      const actualVy = (y - prevY) / Math.max(0.001, dt);
+      const actualSpeed = Math.hypot(actualVx, actualVy);
+
+      // Subtle copperplate slipstream curves during smooth motion
+      if (actualSpeed > 26 && slipstreamCooldown <= 0) {
+        slipstreamCooldown = clamp(0.42 - actualSpeed * 0.0014, 0.16, 0.36);
+        const inv = 1 / actualSpeed;
+        const dirX = actualVx * inv;
+        const dirY = actualVy * inv;
+        const side = Math.random() > 0.5 ? 1 : -1;
+        const startX = x + VESSEL_W * 0.5 - dirX * 16 + -dirY * (side * (24 + Math.random() * 14));
+        const startY = y + VESSEL_H * 0.42 - dirY * 16 + dirX * (side * (24 + Math.random() * 14));
+        spawnWindStroke(
+          startX,
+          startY,
+          -dirX * (28 + actualSpeed * 0.45),
+          -dirY * (28 + actualSpeed * 0.45),
+          22 + Math.min(28, actualSpeed * 0.18),
+          0.65,
+          clamp((actualSpeed - 24) / 140, 0.1, 0.24)
+        );
+      }
+
+      for (let i = windStrokes.length - 1; i >= 0; i--) {
+        const s = windStrokes[i];
+        s.age += dt;
+        if (s.age >= s.life) {
+          s.el.remove();
+          windStrokes.splice(i, 1);
+          continue;
+        }
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        const prog = s.age / s.life;
+        const fade = Math.sin(prog * Math.PI) * s.alpha;
+        const spd = Math.max(1, Math.hypot(s.vx, s.vy));
+        const ux = s.vx / spd;
+        const uy = s.vy / spd;
+        const x1 = s.x;
+        const y1 = s.y;
+        const x2 = s.x + ux * s.len;
+        const y2 = s.y + uy * s.len;
+        const mx = (x1 + x2) * 0.5 - uy * s.curve * (0.4 + prog * 0.6);
+        const my = (y1 + y2) * 0.5 + ux * s.curve * (0.4 + prog * 0.6);
+        s.el.setAttribute(
+          'd',
+          `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`
+        );
+        s.el.setAttribute('opacity', fade.toFixed(3));
+      }
+
+      // Natural aerodynamic tilt
+      const targetTilt = clamp(
+        actualVx * 0.048 + windVx * 0.055 + Math.sin(t * 0.42) * 1.15,
+        -14,
+        14
+      );
+      tilt = lerp(tilt, targetTilt, 1 - Math.exp(-5.5 * dt));
+
+      burner = lerp(burner, targetBurner, 1 - Math.exp(-5.5 * dt));
+      vesselOpacity = lerp(vesselOpacity, targetOpacity, 1 - Math.exp(-5 * dt));
+
+      vessel.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+      vessel.style.opacity = vesselOpacity.toFixed(3);
+
+      // Authentic antique traveler pose + subtle breathing/lean micro-motion
+      setPose(desiredPose);
+      if (travRig) {
+        const breath = Math.sin(t * 1.75) * 0.42;
+        const poseLean =
+          desiredPose === 'spyglass'
+            ? -3.0
+            : desiredPose === 'brace'
+              ? clamp(-actualVx * 0.05, -6, 6)
+              : desiredPose === 'wave1' || desiredPose === 'wave2'
+                ? Math.sin(t * 2.6) * 2.0
+                : Math.sin(t * 0.6) * 0.8;
+        const poseY = desiredPose === 'brace' ? 1.8 : 0;
+        travRig.setAttribute(
+          'transform',
+          `translate(94 ${(287 + breath + poseY).toFixed(2)}) rotate(${poseLean.toFixed(2)})`
+        );
+      }
+
+      if (valveCord && valveKnob) {
+        const pull = desiredPose === 'cord' ? 3.2 : 0;
+        valveCord.setAttribute(
+          'd',
+          `M 102.2 254.5 Q ${(103.0 - pull * 0.15).toFixed(1)} ${(262.5 + pull * 0.45).toFixed(1)} 101.8 ${(270.0 + pull).toFixed(1)}`
+        );
+        valveKnob.setAttribute('cy', (270.6 + pull).toFixed(1));
+      }
+
+      // Living flame flicker and silk-envelope warm radiance
+      const flicker =
+        1 +
+        Math.sin(t * 16.7) * 0.055 +
+        Math.sin(t * 28.3 + 1.2) * 0.04 +
+        Math.cos(t * 10.9) * 0.035;
+      const fireIntensity = clamp(burner * flicker, 0.26, 1.4);
+
+      const glowAlpha = clamp((fireIntensity - 0.12) * 0.88, 0.2, 1);
+      if (glowLight) glowLight.style.opacity = glowAlpha.toFixed(3);
+      if (glowDark) glowDark.style.opacity = glowAlpha.toFixed(3);
+
+      if (burnerGroup && flamePivot) {
+        burnerGroup.setAttribute('opacity', clamp(0.34 + fireIntensity * 0.72, 0.4, 1).toFixed(3));
+        const flameSx = 0.54 + fireIntensity * 0.46;
+        const flameSy = 0.46 + fireIntensity * 0.78;
+        const flameLean = clamp(-actualVx * 0.04 + Math.sin(t * 13.5) * 2.5, -9, 9);
+        flamePivot.setAttribute(
+          'transform',
+          `translate(96.6 236.5) rotate(${flameLean.toFixed(2)}) scale(${flameSx.toFixed(3)} ${flameSy.toFixed(3)})`
+        );
+      }
+
+      for (let i = 0; i < embers.length; i++) {
+        const em = embers[i];
+        const activeThreshold = i < 2 ? 0.3 : 0.62;
+        const emStrength = clamp((fireIntensity - activeThreshold) * 1.4, 0, 1);
+        const phase = (t * (0.85 + i * 0.21 + fireIntensity * 0.35) + i * 0.31) % 1;
+        const ex = 96.6 + Math.sin(t * 4.5 + i * 2.0) * (1.7 + phase * 2.4) - actualVx * 0.012;
+        const ey = 234 - phase * (15 + fireIntensity * 9);
+        const ea = emStrength * Math.sin(phase * Math.PI) * 0.88;
+        em.setAttribute('cx', ex.toFixed(2));
+        em.setAttribute('cy', ey.toFixed(2));
+        em.setAttribute('opacity', ea.toFixed(3));
+      }
+
+      // Silky-smooth 2D ETH-blue crown pennant (low-pass airflow + continuous phase accumulator = zero jitter!)
+      if (pennantPivot && pennant) {
+        const rawAirX = 24 - vx * 0.95 + windVx * 0.35;
+        const rawAirY = 2 - vy * 1.25 + windVy * 0.35;
+        const airSmooth = 1 - Math.exp(-4.2 * dt);
+        smoothAirX = lerp(smoothAirX, rawAirX, airSmooth);
+        smoothAirY = lerp(smoothAirY, rawAirY, airSmooth);
+
+        const airMag = Math.hypot(smoothAirX, smoothAirY);
+        const targetDeg = (Math.atan2(smoothAirY, smoothAirX) * 180) / Math.PI - tilt;
+        let diff = targetDeg - flagAngleDeg;
+        while (diff > 180) diff -= 360;
+        while (diff < -180) diff += 360;
+        flagAngleDeg += diff * (1 - Math.exp(-5.2 * dt));
+
+        // Continuous phase integration prevents any phase-jump jitter when wind speed changes!
+        const flutterFreq = clamp(3.6 + airMag * 0.024, 3.6, 6.8);
+        flagPhase += dt * flutterFreq;
+
+        const stretch = clamp(17.5 + airMag * 0.045, 16.5, 24.5);
+        const amp = clamp(1.25 + airMag * 0.008, 1.2, 2.3);
+        const w1 = Math.sin(flagPhase) * amp;
+        const w2 = Math.sin(flagPhase - 1.15) * (amp * 1.28);
+        const midX = stretch * 0.52;
+        const notchX = stretch * 0.8;
+
+        pennantPivot.setAttribute(
+          'transform',
+          `translate(97 13.2) rotate(${flagAngleDeg.toFixed(2)})`
+        );
+        pennant.setAttribute(
+          'd',
+          `M 0 -1.1 Q ${midX.toFixed(1)} ${(-2.2 + w1).toFixed(2)} ${stretch.toFixed(1)} ${(-1.3 + w2).toFixed(2)} L ${notchX.toFixed(1)} ${(0.3 + w2 * 0.7).toFixed(2)} L ${(stretch + 0.5).toFixed(1)} ${(2.0 + w2).toFixed(2)} Q ${midX.toFixed(1)} ${(1.6 + w1 * 0.8).toFixed(2)} 0 1.1 Z`
+        );
+      }
+
+      // Falling ballast specks when canopy is tapped
+      if (ballastTime >= 0) {
+        ballastTime += dt;
+        const dur = 1.1;
+        for (let i = 0; i < ballasts.length; i++) {
+          const b = ballasts[i];
+          const p = clamp((ballastTime - i * 0.08) / dur, 0, 1);
+          const bx = 93 + i * 3.5 + Math.sin(p * 6 + i) * 2.5 - actualVx * 0.04 * p;
+          const by = 294 + p * p * 36;
+          const ba = p > 0 && p < 1 ? Math.sin(p * Math.PI) * 0.72 : 0;
+          b.setAttribute('cx', bx.toFixed(1));
+          b.setAttribute('cy', by.toFixed(1));
+          b.setAttribute('opacity', ba.toFixed(3));
+        }
+        if (ballastTime > dur + 0.25) ballastTime = -1;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (window.innerWidth < DESKTOP_MIN) {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        return;
+      }
+      if (reducedMotion.matches) {
+        renderStatic();
+        return;
+      }
+      if (rafId === null) {
+        lastFrame = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const onVisibility = () => {
+      if (document.hidden && rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden) {
+        start();
+      }
+    };
+
+    window.addEventListener('resize', start, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
+    reducedMotion.addEventListener('change', start);
+    start();
+  }
+</script>
+
+<style>
+  .montgolfiere-stage {
+    display: none;
+  }
+
+  @media (min-width: 74rem) {
+    .montgolfiere-stage {
+      display: block;
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 10;
+    }
+  }
+
+  .wind-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  :global(.wind-stroke) {
+    stroke: light-dark(rgba(40, 40, 40, 0.55), rgba(229, 226, 217, 0.52));
+    stroke-width: 0.9;
+    stroke-linecap: round;
+    fill: none;
+  }
+
+  .montgolfiere-vessel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 88px;
+    height: 144.8px;
+    transform-origin: 50% 42%;
+    will-change: transform, opacity;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .details {
+    overflow: visible;
+  }
+
+  .plate {
+    transition: opacity 220ms ease;
+  }
+
+  /* Theme-aware copperplate plates & antique traveler sprites */
+  .plate-light,
+  .glow-light,
+  .trav-theme-light {
+    display: block;
+  }
+
+  .plate-dark,
+  .glow-dark,
+  .trav-theme-dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .plate-light,
+    :global(:root:not([data-theme='light'])) .glow-light,
+    :global(:root:not([data-theme='light'])) .trav-theme-light {
+      display: none;
+    }
+
+    :global(:root:not([data-theme='light'])) .plate-dark,
+    :global(:root:not([data-theme='light'])) .glow-dark,
+    :global(:root:not([data-theme='light'])) .trav-theme-dark {
+      display: block;
+    }
+  }
+
+  :global(:root[data-theme='dark']) .plate-light,
+  :global(:root[data-theme='dark']) .glow-light,
+  :global(:root[data-theme='dark']) .trav-theme-light {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .plate-dark,
+  :global(:root[data-theme='dark']) .glow-dark,
+  :global(:root[data-theme='dark']) .trav-theme-dark {
+    display: block;
+  }
+
+  /* Instant crisp flipbook cut between antique engraving poses (no semi-transparent blink!) */
+  .trav-sprite {
+    opacity: 0;
+  }
+
+  .trav-sprite.active {
+    opacity: 1;
+  }
+
+  .glow {
+    opacity: 0.32;
+  }
+
+  .pennant {
+    fill: var(--accent);
+    opacity: 0.88;
+  }
+
+  .valve-cord {
+    stroke: light-dark(rgba(40, 40, 40, 0.56), rgba(229, 226, 217, 0.5));
+  }
+
+  .valve-knob {
+    fill: light-dark(#524e48, #d4cfc3);
+  }
+
+  .ballast-speck {
+    fill: light-dark(#76726b, #b5b0a5);
+  }
+
+  /* Hidden clickable hit zones strictly inside the balloon silhouette */
+  .hit-zone {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .hit-canopy {
+    cursor: grab;
+  }
+
+  /* Pure minimal Newsreader italic marginalia whisper (no box, no bubble, stationary in wind) */
+  .whisper-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 12;
+    pointer-events: none;
+    transform: translate(-100%, -50%);
+    padding-right: 4px;
+    opacity: 0;
+    transition: opacity 260ms ease;
+  }
+
+  .whisper-wrap.on-right {
+    transform: translate(0%, -50%);
+    padding-right: 0;
+    padding-left: 4px;
+  }
+
+  .whisper-wrap.visible {
+    opacity: 0.92;
+  }
+
+  .whisper-text {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.66rem; /* ~10.5px at 1x: close to the traveler */
+    line-height: 1.25;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .whisper-wrap.zoomed-scale .whisper-text {
+    font-size: 0.44rem; /* ~7px CSS -> intimate traveler-scale at 2x-3x zoom */
+  }
+
+  @media print {
+    .montgolfiere-stage {
+      display: none !important;
+    }
+  }
+</style>
