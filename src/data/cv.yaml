@@ -1,5 +1,5 @@
 # Web CV. Entries are ordered explicitly within each section via `order`.
-# Synced to the approved general-technical CV-Stamm (late November 2026).
+# Synced to the approved general-technical CV-Stamm (December 2026).
 - id: eth-msc
   section: education
   order: 1
@@ -8,7 +8,7 @@
   title: MSc Data Science
   org: ETH Zurich
   place: Zurich
-  note: Coursework in Probabilistic Artificial Intelligence, Mathematics of Data Science, Big Data, and Seminar in Representation Learning.
+  note: Coursework in Big Data (Hadoop, Spark, Graph Databases), Probabilistic Artificial Intelligence, and Representation Learning Seminar.
 - id: tud-bsc
   section: education
   order: 2
@@ -44,7 +44,7 @@
   title: Visiting Researcher, Massachusetts General Hospital
   org: Harvard University
   place: Boston
-  note: Bachelor thesis (1.0) distilling CT foundation models into small 3D models; a 25x smaller model stays within 0.2 AUROC points on 81 clinical endpoints in 11 cohorts and runs 26x faster on one CPU core. Co-built an LLM pipeline (Qwen3 with vLLM) for clinical notes with a clinician interface, and set up the lab's first cohort-scale CT biomarker pipeline on Slurm.
+  note: Bachelor thesis (1.0) contrastively distilling two CT foundation models into 25x smaller 3D models within 0.2 AUROC points on 81 clinical endpoints in 11 cohorts (26x faster on one CPU core), cutting multi-GPU training runs from 64 to 4 GPUs with an exact frozen-teacher embedding bank. Co-built an LLM pipeline (Qwen3 with vLLM) extracting structured recurrence labels from clinical notes with a clinician interface, and set up the lab's first cohort-scale CT biomarker pipeline on Slurm.
 - id: ekfz-2025
   section: experience
   order: 2
@@ -53,7 +53,7 @@
   title: Machine Learning Researcher, Kather Lab
   org: Else Kröner Fresenius Center for Digital Health
   place: Dresden
-  note: Shared first author of MuCoDi. Distilled three pathology foundation models of up to 1.1B parameters into mobile CNNs; a 99x smaller model stays within 0.9 AUROC points on 23 external tasks, and the smallest run up to 605x faster on a Raspberry Pi 5.
+  note: Shared first author of MuCoDi. Contrastively distilled three pathology foundation models of up to 1.1B parameters into mobile CNNs, where a 99x smaller model stays within 0.9 AUROC points on 23 external tasks and the smallest run up to 605x faster on a Raspberry Pi 5.
 - id: ey
   section: experience
   order: 3
@@ -62,7 +62,7 @@
   title: Machine Learning Intern, Forensic & Integrity Services
   org: EY & Associés
   place: Paris
-  note: Built a detector for AI-forged documents used in client investigations on EY's analysis platform (500+ clients, 25+ countries), fine-tuning DINOv3 in its residual SVD subspace while keeping its semantic components frozen. Reached 99.8% accuracy across 25 unseen image generators from 500k curated training images and 10k generated forgeries.
+  note: Built a detector for AI-forged documents used in client investigations on EY's analysis platform (500+ clients, 25+ countries), fine-tuning DINOv3 in its residual SVD subspace while keeping its semantic components frozen. Reached 99.8% accuracy across 25 unseen image generators from 500k curated training images and 10k generated forgeries, backed by a config-driven modular dataset-builder framework across 6.15M source images.
 - id: ekfz-2023
   section: experience
   order: 4
@@ -89,7 +89,7 @@
   title: Machine Learning Engineer (part-time), Institute for Transportation and Infrastructure Systems
   org: Fraunhofer Society
   place: Dresden
-  note: Automated the calibration of 29 infrared sensors in a waste-sorting plant with XGBoost on 58 spectral features, raising classification accuracy by 22%, and reduced plant downtime with an alarm system for unhealthy sensor states on noisy, non-stationary conveyor data.
+  note: Automated the calibration of 29 infrared sensors in a waste-sorting plant with XGBoost on 58 spectral features, raising classification accuracy by 22%, and built a drift alarm system used live on noisy, non-stationary conveyor data.
 - id: best-paper
   section: honors
   order: 1

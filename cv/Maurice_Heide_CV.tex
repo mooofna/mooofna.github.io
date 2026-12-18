@@ -1,5 +1,5 @@
 % Maurice Heide, public CV for https://mooofna.github.io/cv/
-% General technical base (CV-Stamm, late Nov 2026): Harvard University heading, no phone number,
+% General technical base (CV-Stamm, December 2026): Harvard University heading, no phone number,
 % no unpublished patient counts, homepage in header, ranges written with "to" (no en/em dashes).
 % Build: npm run cv (xelatex via latexmk; Libertine and Biolinum ship with TeX Live).
 \documentclass[10pt,a4paper]{article}
@@ -27,7 +27,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em
-\newlength{\fk}\setlength{\fk}{1.672pt}
+\newlength{\fk}\setlength{\fk}{1.51pt}
 \newcommand{\grundtext}{\fontsize{10.1}{12.1}\selectfont}
 \AtBeginDocument{\grundtext}
 
@@ -51,8 +51,8 @@
   topsep=0.6\fk,itemsep=0.45\fk,parsep=0pt,partopsep=0pt,before=\RaggedRight}
 
 % Row in the skills block: bold label, text beside it
-\newcommand{\zeile}[2]{\par\RaggedRight\noindent\hangindent=7.1em\hangafter=1
-  \makebox[7.1em][l]{\textbf{#1}}#2\par\vspace{1.2\fk}}
+\newcommand{\zeile}[2]{\par\RaggedRight\noindent\hangindent=7.3em\hangafter=1
+  \makebox[7.3em][l]{\textbf{#1}}#2\par\vspace{1.2\fk}}
 
 \begin{document}
 
@@ -72,57 +72,58 @@
 
 \eintrag{ETH Zurich}{Zurich, Switzerland}{M.Sc.\ Data Science}{Sep 2026 to present}
 \begin{itemize}
-\item Coursework: Probabilistic Artificial Intelligence, Mathematics of Data Science, Big Data
+\item Coursework: Big Data (Hadoop, Spark, Graph Databases), Probabilistic AI, Representation Learning Seminar
 \end{itemize}
 
 \eintrag{TU Dresden}{Dresden, Germany}{B.Sc.\ Computer Science, grade 1.0 (top grade), first in cohort, passed with distinction}{Oct 2022 to Aug 2026}
 \begin{itemize}
-\item Teaching assistant for discrete mathematics: taught about 30 first-year students, best-rated tutorial group
+\item 1.0 in all mathematics and Algorithms \& Data Structures exams, discrete math TA (best-rated tutorial group)
 \end{itemize}
 
-\eintrag{Nanyang Technological University}{Singapore}{Exchange semester, GPA 4.83/5.00, only student selected;\upshape\ A+ in Data Science Fundamentals}{Jan 2025 to May 2025}
+\eintrag{Nanyang Technological University}{Singapore}{Exchange semester, GPA 4.83/5.00, only student selected,\upshape\ A+ in Data Science Fundamentals}{Jan 2025 to May 2025}
 
-\eintrag{Seoul National University}{Seoul, South Korea}{Exchange semester, GPA 4.2/4.3, one of two selected;\upshape\ A+ in Statistics and graduate Deep Learning}{Sep 2024 to Dec 2024}
+\eintrag{Seoul National University}{Seoul, South Korea}{Exchange semester, GPA 4.2/4.3, one of two selected,\upshape\ A+ in Statistics and graduate Deep Learning}{Sep 2024 to Dec 2024}
+
+\abschnitt{Publication and Honors}
+
+\noindent T.~Lenz\textsuperscript{\textdagger}, \textbf{M.~Heide}\textsuperscript{\textdagger}, M.~Gustav, N.~G.~Reitsam, J.~N.~Kather. \textit{Multi-Teacher Contrastive Distillation for Edge-Efficient Pathology Foundation Models.} MICCAI 2026 Workshop, \textbf{Best Paper Award}. \href{https://arxiv.org/abs/2607.05533}{\color{akzent}arXiv:2607.05533}. \textsuperscript{\textdagger}Equal contribution.\par
+\vspace{3.6\fk}
+{\RaggedRight\noindent\textbf{German Academic Scholarship Foundation} (Studienstiftung) since 2022: Germany's largest and most prestigious scholarship, awarded for academic excellence to fewer than 0.5\% of German students\par}
+\vspace{2.4\fk}
+{\RaggedRight\noindent\textbf{QuantCo Travel Scholarship} (2026): travel scholarship to the German British Conference in Oxford, selected from over 300 applicants for up to five places\par}
 
 \abschnitt{Experience}
 
 \eintrag{Harvard University}{Boston, USA}{Visiting Researcher, Massachusetts General Hospital}{May 2026 to Sep 2026}
 \begin{itemize}
-\item \href{https://github.com/mooofna/mucodi-radiology/blob/main/docs/thesis/Heide_2026_Bachelor_Thesis.pdf}{\color{akzent}Bachelor thesis} (1.0): distilled CT foundation models into small 3D models; a 25$\times$ smaller one stays within 0.2~AUROC points on 81 clinical endpoints in 11 cohorts and runs 26$\times$ faster on one CPU core
-\item Co-built an LLM pipeline that labels cancer recurrence in the clinical notes of thousands of patients and ties each label to its source note; served Qwen3 with vLLM and built the interface the lab's physicians now use
-\item Set up the lab's first cohort-scale CT biomarker pipeline on its Slurm cluster, extracting \textasciitilde190 measures per scan, from body composition and lung density to coronary calcium, on scans selected by DICOM rules
+\item \href{https://github.com/mooofna/mucodi-radiology/blob/main/docs/thesis/Heide_2026_Bachelor_Thesis.pdf}{\color{akzent}Bachelor thesis} (1.0): contrastively distilled two CT foundation models into 25$\times$ smaller 3D models within 0.2~AUROC points on 81 endpoints in 11 cohorts (patient-clustered bootstrap), 26$\times$ faster on one CPU core
+\item Cut multi-GPU training runs (2,260 A100 hours) from 64 to 4 GPUs with an exact frozen-teacher embedding bank over 47k 3D volumes, half-precision caching removing I/O bottlenecks, and automated checkpoint recovery
+\item Co-built an LLM pipeline (Qwen3, vLLM on GPU cluster, llama.cpp locally) extracting structured recurrence labels from thousands of clinical notes with source traceability, and built the interface the lab's physicians now use
 \end{itemize}
 
 \eintrag{Else Kröner Fresenius Center for Digital Health}{Dresden, Germany}{Machine Learning Researcher, Kather Lab}{Oct 2025 to Mar 2026, Nov 2023 to Jun 2024}
 \begin{itemize}
-\item Distilled three pathology foundation models of up to 1.1B parameters into mobile CNNs; a 99$\times$ smaller one stays within 0.9 AUROC points on 23 external tasks, and the smallest run up to 605$\times$ faster on a Raspberry Pi 5
+\item Contrastively distilled three pathology foundation models (up to 1.1B) into mobile CNNs: a 99$\times$ smaller one stays within 0.9~AUROC points on 23 external tasks, and the smallest run up to 605$\times$ faster on a Raspberry Pi~5
 \item Compressed 16 TB of whole-slide images into 23 MB of embeddings with a self-supervised GigaSSL pipeline
 \end{itemize}
 
 \eintrag{EY \& Associés}{Paris, France}{Machine Learning Intern, Forensic \& Integrity Services}{Jul 2025 to Sep 2025}
 \begin{itemize}
-\item Built a detector for AI-forged documents, used in client investigations on EY's analysis platform (500+ clients, 25+ countries), by fine-tuning DINOv3 in its residual SVD subspace only, keeping its semantic components frozen
+\item Built a detector for AI-forged documents used on EY's analysis platform (500+ clients, 25+ countries): moved from CLIP features to DINOv3, fine-tuning only its residual SVD subspace to keep semantic components frozen
 \item Reached 99.8\% accuracy on a public benchmark of 25 unseen image generators while training only on the two leading ones at the time, with 500k curated training images and 10k generated document forgeries
+\item Designed a config-driven modular dataset-builder framework (strategy and builder patterns, dependency injection) with declarative filtering, stratified sampling, and one-click reproducibility across 6.15M source images
 \end{itemize}
 
 \eintrag{Fraunhofer Society}{Dresden, Germany}{Machine Learning Engineer (part-time), Institute for Transportation and Infrastructure Systems}{Mar 2023 to Sep 2023}
 \begin{itemize}
-\item Automated the calibration of 29 infrared sensors in a waste-sorting plant for Germany's leading waste-management company (six-figure project) with an XGBoost model on 58 spectral features, raising classification accuracy by 22\%
-\item Reduced plant downtime with an alarm system for unhealthy sensor states on noisy, non-stationary conveyor data
+\item Automated calibration of 29 infrared sensors for Germany's leading waste-management company (six-figure project, +22\% accuracy with XGBoost) and built a drift alarm system used live on non-stationary conveyor data
 \end{itemize}
-
-\abschnitt{Publication and Honors}
-
-\noindent T.~Lenz\textsuperscript{\textdagger}, \textbf{M.~Heide}\textsuperscript{\textdagger}, M.~Gustav, N.~G.~Reitsam, J.~N.~Kather. \textit{Multi-Teacher Contrastive Distillation for Edge-Efficient Pathology Foundation Models.} MICCAI 2026 Workshop on Efficient Medical AI, \textbf{Best Paper Award}. \href{https://arxiv.org/abs/2607.05533}{\color{akzent}arXiv:2607.05533}. \textsuperscript{\textdagger}Equal contribution.\par
-\vspace{3.5\fk}
-{\RaggedRight\noindent\textbf{German Academic Scholarship Foundation} (Studienstiftung) since 2022: Germany's largest and most prestigious scholarship, awarded for academic excellence to fewer than 0.5\% of German students\par}
-\vspace{2.5\fk}
-{\RaggedRight\noindent\textbf{QuantCo Travel Scholarship} (2026): travel scholarship to the German British Conference in Oxford, selected from over 300 applicants for up to five places\par}
 
 \abschnitt{Skills}
 
-\zeile{Technical}{Python (PyTorch, Hugging Face, XGBoost, pandas), SQL, Spark; vLLM; Slurm, Docker, Apptainer}
+\zeile{Programming}{Python, SQL, Java, Rust, Bash, Linux, Git, Docker, pytest, Pydantic, GitHub Actions}
+\zeile{ML \& Systems}{PyTorch (DDP, bf16), JAX, Hugging Face, vLLM, ONNX Runtime, Spark, Slurm, WandB}
 \zeile{Languages}{German (native), English (C2, IELTS 8.5), French (A2)}
-\zeile{Activities}{Competitive swimmer for 15 years, Saxony-Anhalt state runner-up; German Red Cross lifeguard}
+\zeile{Activities}{Competitive swimmer for 15 years (Saxony-Anhalt state runner-up), German Red Cross lifeguard}
 
 \end{document}
