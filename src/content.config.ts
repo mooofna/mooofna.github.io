@@ -24,6 +24,9 @@ const projects = defineCollection({
       imageCredit: z.string().optional(),
       // Figures with a white background sit on a light plate in both themes.
       plate: z.boolean().default(false),
+      // Optional same-origin interactive demo URL and matching view-transition-name.
+      demoHref: z.string().optional(),
+      transitionName: z.string().optional(),
       links: z.array(link),
       // Optional live numbers read from a demo's published JSON (see src/scripts/live.ts).
       live: z.enum(['singapore-urban-heat']).optional()

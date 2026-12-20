@@ -9,6 +9,8 @@ summary: Six CT foundation models benchmarked on 81 clinical endpoints in 11 coh
 image: ../../assets/projects/radiology-thesis.jpg
 imageAlt: The reading room of the MuCoDi Chest CT demo, a chest CT in coronal, sagittal, axial and 3D views next to the result of encoding it with the smallest student, TMIN, in 0.53 s on one CPU thread, against a projected 43.9 s for Pillar-0.
 imageCredit: 'Scan: LIDC-IDRI-0001, The Cancer Imaging Archive, CC BY 3.0.'
+demoHref: /mucodi-radiology/
+transitionName: demo-mucodi-radiology
 links:
   - { label: Open the demo, href: /mucodi-radiology/ }
   - {
