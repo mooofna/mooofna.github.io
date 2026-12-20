@@ -58,7 +58,13 @@ test('the theme follows the system until the toggle overrides it', async ({ brow
 
 test('the Singapore card shows live numbers from the demo JSON', async ({ page }) => {
   await page.route('**/singapore-urban-heat/data/manifest.json', (route) =>
-    route.fulfill({ json: { schema_version: 1, sgheat_version: '9.9.9' } })
+    route.fulfill({
+      json: {
+        schema_version: 1,
+        sgheat_version: '9.9.9',
+        generated_at: '2026-12-20T13:18:00+00:00'
+      }
+    })
   );
   await page.route('**/singapore-urban-heat/data/summary.json', (route) =>
     route.fulfill({ json: { scenes: { accepted: 1234, first: '2013-04-24', last: '2026-10-05' } } })
@@ -66,7 +72,9 @@ test('the Singapore card shows live numbers from the demo JSON', async ({ page }
   await page.goto('/');
   const live = page.locator('[data-live="singapore-urban-heat"]');
   await expect(live).toBeVisible();
-  await expect(live).toContainText('1,234 clear Landsat scenes, 24 Apr 2013 to 5 Oct 2026, v9.9.9');
+  await expect(live).toContainText(
+    '1,234 clear Landsat scenes, 24 Apr 2013 to 5 Oct 2026, checked 20 Dec 2026, v9.9.9'
+  );
 });
 
 test('the Singapore card stays static when the demo JSON is missing or unexpected', async ({

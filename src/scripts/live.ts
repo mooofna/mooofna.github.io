@@ -13,6 +13,7 @@ const DATA = `${ORIGIN}/singapore-urban-heat/data`;
 interface Manifest {
   schema_version: number;
   sgheat_version: string;
+  generated_at?: string;
 }
 
 interface Summary {
@@ -41,10 +42,12 @@ export function describeSingapore(manifest: Manifest, summary: Summary): string 
   const { accepted, first, last } = summary.scenes ?? {};
   if (!Number.isInteger(accepted) || accepted <= 0) return null;
   if (!isoDate.test(first) || !isoDate.test(last)) return null;
+  const checkedIso = manifest.generated_at?.slice(0, 10) ?? '';
+  const checked = isoDate.test(checkedIso) ? `, checked ${formatDate(checkedIso)}` : '';
   const version = /^\d+\.\d+\.\d+$/.test(manifest.sgheat_version)
     ? `, v${manifest.sgheat_version}`
     : '';
-  return `${accepted.toLocaleString('en-US')} clear Landsat scenes, ${formatDate(first)} to ${formatDate(last)}${version}`;
+  return `${accepted.toLocaleString('en-US')} clear Landsat scenes, ${formatDate(first)} to ${formatDate(last)}${checked}${version}`;
 }
 
 async function fillSingapore(el: HTMLElement): Promise<void> {

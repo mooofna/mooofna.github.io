@@ -7,7 +7,7 @@ kind: Bachelor thesis
 context: Harvard University and MGH, 2026
 summary: Six CT foundation models benchmarked on 81 clinical endpoints in 11 cohorts, with the two strongest distilled into 14 compact 3D models. A 25x smaller model stays within 0.2 AUROC points (MLP probe) and runs 26x faster on one CPU core, with a browser demo.
 image: ../../assets/projects/radiology-thesis.jpg
-imageAlt: The reading room of the MuCoDi Chest CT demo, a chest CT in coronal, sagittal, axial and 3D views next to the result of encoding it with the smallest student, TMIN, in 0.53 s on one CPU thread, against a projected 43.9 s for Pillar-0.
+imageAlt: The reading room of the MuCoDi Chest CT demo, a chest CT in coronal, sagittal, axial and 3D views next to the result of encoding it with the smallest student, TMIN, in 0.41 s on one CPU thread, against a projected 33.6 s for Pillar-0.
 imageCredit: 'Scan: LIDC-IDRI-0001, The Cancer Imaging Archive, CC BY 3.0.'
 demoHref: /mucodi-radiology/
 transitionName: demo-mucodi-radiology
