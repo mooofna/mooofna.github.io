@@ -27,6 +27,7 @@ const {
 } = project.data;
 const { Content } = await render(project);
 const Heading = headingLevel;
+const hasInteractivePreview = Boolean(image && demoHref);
 const demoLabel = links.find((l) => l.href === demoHref)?.label ?? 'Open demo';
 const transitionStyle = transitionName ? `view-transition-name: ${transitionName};` : undefined;
 ---
@@ -50,13 +51,15 @@ const transitionStyle = transitionName ? `view-transition-name: ${transitionName
           <span data-live-text />
         </p>
       )}
-      <ul class="links">
-        {links.map((l) => (
-          <li>
-            <a href={l.href}>{l.label}</a>
-          </li>
-        ))}
-      </ul>
+      {!hasInteractivePreview && links.length > 0 && (
+        <ul class="links">
+          {links.map((l) => (
+            <li>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      )}
       {image && (
         <div class="media">
           {demoHref ? (
@@ -132,13 +135,15 @@ const transitionStyle = transitionName ? `view-transition-name: ${transitionName
             </span>
           </a>
         )}
-        <ul class="links">
-          {links.map((l) => (
-            <li>
-              <a href={l.href}>{l.label}</a>
-            </li>
-          ))}
-        </ul>
+        {!hasInteractivePreview && links.length > 0 && (
+          <ul class="links">
+            {links.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   )}
@@ -329,7 +334,7 @@ const transitionStyle = transitionName ? `view-transition-name: ${transitionName
   .preview-link {
     display: block;
     position: relative;
-    margin: 0.85rem 0 0.75rem;
+    margin: 0.85rem 0 0;
     border: 1px solid var(--rule);
     border-radius: 5px;
     overflow: hidden;

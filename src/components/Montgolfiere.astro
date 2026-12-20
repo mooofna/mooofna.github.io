@@ -40,7 +40,7 @@
       width="265"
       height="436"
       decoding="async"
-      loading="lazy"
+      loading="eager"
       data-layer="glow-light"
     />
     <img
@@ -50,7 +50,7 @@
       width="265"
       height="436"
       decoding="async"
-      loading="lazy"
+      loading="eager"
       data-layer="glow-dark"
     />
     <img
@@ -60,7 +60,7 @@
       width="265"
       height="436"
       decoding="async"
-      loading="lazy"
+      loading="eager"
     />
     <img
       class="layer plate plate-dark"
@@ -69,7 +69,7 @@
       width="265"
       height="436"
       decoding="async"
-      loading="lazy"
+      loading="eager"
     />
 
     <svg
@@ -337,9 +337,16 @@
   const ballasts = Array.from(document.querySelectorAll<SVGCircleElement>('[data-ballast]'));
 
   if (stage && vessel && windCanvas) {
-    const DESKTOP_MIN = 1184;
-    const VESSEL_W = 88;
-    const VESSEL_H = 144.8;
+    const DESKTOP_MIN = 928;
+    const WIDE_MIN = 1184;
+    let VESSEL_W = 88;
+    let VESSEL_H = 144.8;
+    const syncVesselSize = () => {
+      const compact = window.innerWidth < WIDE_MIN;
+      VESSEL_W = compact ? 72 : 88;
+      VESSEL_H = compact ? 118.5 : 144.8;
+    };
+    syncVesselSize();
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -549,34 +556,38 @@
       });
     };
 
+    const viewportWidth = () => document.documentElement.clientWidth || window.innerWidth;
+
     const syncWindCanvasSize = () => {
-      windCanvas.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+      windCanvas.setAttribute('viewBox', `0 0 ${viewportWidth()} ${window.innerHeight}`);
     };
     syncWindCanvasSize();
 
     const getColumnRight = (): number => {
       const main = document.querySelector<HTMLElement>('.editorial-main');
       if (main) return main.getBoundingClientRect().right;
-      return window.innerWidth * 0.5 + 330;
+      return viewportWidth() * 0.5 + 330;
     };
 
     const getHomePos = (): { hx: number; hy: number } => {
-      const vw = window.innerWidth;
+      const vw = viewportWidth();
       const vh = window.innerHeight;
       const colRight = getColumnRight();
       const gutterWidth = Math.max(0, vw - colRight);
       const centeredX = colRight + gutterWidth * 0.5 - VESSEL_W * 0.5;
-      const hx = clamp(centeredX, colRight + 26, vw - VESSEL_W - 22);
-      const baseTop = clamp(vh * 0.28, 150, 275);
+      const maxX = Math.max(12, vw - VESSEL_W - 16);
+      const minX = Math.min(colRight + 16, maxX);
+      const hx = clamp(centeredX, minX, maxX);
+      const baseTop = clamp(vh * 0.28, 130, 275);
       const scrollDrift = clamp(-window.scrollY * 0.03, -32, 0);
-      const hy = clamp(baseTop + scrollDrift, 84, vh - VESSEL_H - 48);
+      const hy = clamp(baseTop + scrollDrift, 76, vh - VESSEL_H - 40);
       return { hx, hy };
     };
 
     const getAnchorWaypoint = (
       el: HTMLElement
     ): { tx: number; ty: number; ax: number; ay: number } => {
-      const vw = window.innerWidth;
+      const vw = viewportWidth();
       const vh = window.innerHeight;
       const rect = el.getBoundingClientRect();
       const colRight = getColumnRight();
@@ -826,6 +837,7 @@
     window.visualViewport?.addEventListener('resize', onViewportZoomChange);
     window.visualViewport?.addEventListener('scroll', onViewportZoomChange);
     window.addEventListener('resize', () => {
+      syncVesselSize();
       syncWindCanvasSize();
       onViewportZoomChange();
     });
@@ -867,7 +879,7 @@
       const t = now * 0.001;
       stateTime += dt;
 
-      const vw = window.innerWidth;
+      const vw = viewportWidth();
       const vh = window.innerHeight;
       const { hx, hy } = getHomePos();
       if (!initialized) {
@@ -1321,6 +1333,7 @@
     };
 
     const start = () => {
+      syncVesselSize();
       if (window.innerWidth < DESKTOP_MIN) {
         if (rafId !== null) {
           window.cancelAnimationFrame(rafId);
@@ -1359,7 +1372,7 @@
     display: none;
   }
 
-  @media (min-width: 74rem) {
+  @media (min-width: 58rem) {
     .montgolfiere-stage {
       display: block;
       position: fixed;
@@ -1389,12 +1402,19 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 88px;
-    height: 144.8px;
+    width: 72px;
+    height: 118.5px;
     transform-origin: 50% 42%;
     will-change: transform, opacity;
     opacity: 0;
     pointer-events: none;
+  }
+
+  @media (min-width: 74rem) {
+    .montgolfiere-vessel {
+      width: 88px;
+      height: 144.8px;
+    }
   }
 
   .layer {

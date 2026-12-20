@@ -111,3 +111,31 @@ test('unknown paths get the 404 page', async ({ request }) => {
   expect(res.status()).toBe(404);
   expect(await res.text()).toContain('Page not found');
 });
+
+test('Montgolfiere renders inside the right margin on standard Windows laptop viewports', async ({
+  browser
+}) => {
+  for (const viewport of [
+    { width: 1097, height: 617 }, // 1920x1080 at 175% Windows scaling
+    { width: 1280, height: 720 }, // 1920x1080 at 150% Windows scaling
+    { width: 1366, height: 768 } // classic Windows laptop
+  ]) {
+    const context = await browser.newContext({ viewport });
+    const page = await context.newPage();
+    await page.goto('/');
+    const vessel = page.locator('[data-montgolfiere-vessel]');
+    await expect(vessel).toBeVisible();
+    await page.waitForFunction(
+      () =>
+        Number(getComputedStyle(document.querySelector('[data-montgolfiere-vessel]')!).opacity) >
+        0.5
+    );
+    const box = await vessel.boundingBox();
+    const mainBox = await page.locator('.editorial-main').boundingBox();
+    expect(box).not.toBeNull();
+    expect(mainBox).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(mainBox!.x + mainBox!.width);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width);
+    await context.close();
+  }
+});
